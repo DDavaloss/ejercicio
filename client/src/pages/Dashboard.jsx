@@ -203,42 +203,72 @@ export default function Dashboard({ onStartRoutine, onNavigate }) {
 
       {/* Quick Start Routines */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-bold text-slate-100">
-            Inicio Rápido — Plan Principal (6 Días PPL × 2 + Calistenia)
+            Inicio Rápido — Plan 6 Días (Bloque A Carga · Bloque B Calistenia)
           </h2>
-          <button
-            type="button"
-            onClick={() => onNavigate('routines')}
-            className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold"
-          >
-            Ver todas →
-          </button>
+          <div className="flex items-center gap-3">
+            {new Date().getDay() === 0 && (
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                Domingo · Descanso completo
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => onNavigate('routines')}
+              className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold"
+            >
+              Ver todas →
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {pplRoutines.map((r) => (
-            <div
-              key={r.id}
-              className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3 hover:border-slate-700 transition-colors"
-            >
-              <div>
-                <div className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">
-                  {r.day_label || r.default_location}
-                </div>
-                <h3 className="font-bold text-slate-100 mt-1">{r.name}</h3>
-                <p className="text-xs text-slate-400 mt-1 line-clamp-2">{r.description}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onStartRoutine(r)}
-                className="w-full py-2 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {pplRoutines.map((r, idx) => {
+            const daySlugs = [
+              null,
+              'pf-lun-empuje-a',
+              'pf-mar-tiron-a',
+              'pf-mie-pierna-a',
+              'pf-jue-empuje-b',
+              'pf-vie-tiron-b',
+              'pf-sab-pierna-b'
+            ];
+            const isToday = daySlugs[new Date().getDay()] === r.slug || (idx + 1 === new Date().getDay() && !r.slug);
+            return (
+              <div
+                key={r.id}
+                className={`rounded-2xl p-4 flex flex-col justify-between gap-3 transition-colors border ${
+                  isToday
+                    ? 'bg-emerald-950/20 border-emerald-500/50 shadow-lg shadow-emerald-500/10'
+                    : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
+                }`}
               >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                Iniciar rutina ({r.exercises?.length || 0} ejercicios)
-              </button>
-            </div>
-          ))}
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider truncate">
+                      {r.day_label || r.default_location}
+                    </div>
+                    {isToday && (
+                      <span className="shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950">
+                        Hoy toca
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-bold text-slate-100 mt-1">{r.name}</h3>
+                  <p className="text-xs text-slate-400 mt-1 line-clamp-2">{r.description}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onStartRoutine(r)}
+                  className="w-full py-2 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  Iniciar rutina ({r.exercises?.length || 0} ejercicios)
+                </button>
+              </div>
+            );
+          })}
         </div>
 
         {/* Plan 2 Full Body & Action Black quick row */}

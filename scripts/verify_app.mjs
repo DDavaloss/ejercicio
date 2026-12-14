@@ -97,7 +97,7 @@ async function main() {
       headers: { Cookie: cookieHeader }
     });
     const { exercises } = await exRes.json();
-    assert.ok(exercises.length >= 30, `Expected >= 30 exercises, got ${exercises.length}`);
+    assert.ok(exercises.length >= 50, `Expected >= 50 exercises, got ${exercises.length}`);
     const tracks = new Set(exercises.map((e) => e.progression_track).filter(Boolean));
     assert.equal(tracks.size, 4, 'Expected 4 calisthenics progression tracks');
     console.log(`✓ Seeded ${exercises.length} exercises & ${tracks.size} calisthenics tracks`);
@@ -106,11 +106,12 @@ async function main() {
       headers: { Cookie: cookieHeader }
     });
     const { routines } = await rtRes.json();
-    assert.ok(routines.length >= 6, `Expected >= 6 routines, got ${routines.length}`);
-    const hasPpl = routines.some((r) => r.plan_group === 'plan_principal_6d');
+    assert.ok(routines.length >= 9, `Expected >= 9 routines, got ${routines.length}`);
+    const ppl6dSlugs = routines.filter((r) => r.plan_group === 'plan_principal_6d').map((r) => r.slug);
+    assert.equal(ppl6dSlugs.length, 6, 'Expected 6 Lunes-Sábado PF México routines');
     const hasFullBody = routines.some((r) => r.plan_group === 'plan_fullbody_calistenia');
-    assert.ok(hasPpl && hasFullBody, 'Both PPL 6d and Full Body Calisthenics must exist');
-    console.log(`✓ Seeded ${routines.length} routines (PPL×2 + Full Body Calistenia + Action Black)`);
+    assert.ok(hasFullBody, 'Full Body Calisthenics must exist');
+    console.log(`✓ Seeded ${routines.length} routines (6d PF Bloque A/B + Full Body Calistenia + Action Black)`);
 
     // 5. Log workout with strength sets + cardio distance and verify PR detection
     const benchEx = exercises.find((e) => e.slug === 'pf-incline-db-press');

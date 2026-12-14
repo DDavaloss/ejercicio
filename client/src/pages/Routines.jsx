@@ -15,8 +15,8 @@ import ExerciseAnimator from '../components/ExerciseAnimator.jsx';
 const PLAN_GROUPS = [
   {
     key: 'plan_principal_6d',
-    title: 'Plan 1 — Principal (6 Días: PPL × 2 + Calistenia)',
-    subtitle: '2 partes por día en ciclo de 3 días repetido 2 veces. Empiezas con calistenia fresco y rematas en Planet Fitness.'
+    title: 'Plan 1 — Principal (6 Días: Bloque A Carga + Bloque B Calistenia)',
+    subtitle: 'Lun–Mié Bloque A (Smith, máquinas y poleas) · Jue–Sáb Bloque B (calistenia, Connexus/TRX y metabólico) · Domingo descanso.'
   },
   {
     key: 'plan_fullbody_calistenia',
@@ -236,18 +236,25 @@ export default function Routines({ onStartRoutine }) {
                           <p className="text-xs text-slate-400 leading-relaxed">{r.description}</p>
                         )}
 
-                        <div className="space-y-1 pt-1">
+                        <div className="space-y-1.5 pt-1">
                           {(r.exercises || []).map((ex, i) => (
                             <div
                               key={ex.routine_exercise_id || i}
-                              className="flex items-center justify-between text-xs bg-slate-950/70 border border-slate-800/70 rounded-lg px-2.5 py-1.5"
+                              className="text-xs bg-slate-950/70 border border-slate-800/70 rounded-lg px-2.5 py-1.5 space-y-0.5"
                             >
-                              <span className="text-slate-200 truncate">
-                                {i + 1}. {ex.name}
-                              </span>
-                              <span className="font-mono text-emerald-400 shrink-0 ml-2">
-                                {ex.target_sets}×{ex.target_seconds ? `${ex.target_seconds}s` : ex.target_reps}
-                              </span>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-slate-200 truncate font-medium">
+                                  {i + 1}. {ex.name}
+                                </span>
+                                <span className="font-mono text-emerald-400 shrink-0">
+                                  {ex.target_sets}×{ex.target_seconds ? `${ex.target_seconds}s` : ex.target_reps}
+                                </span>
+                              </div>
+                              {ex.routine_notes && (
+                                <div className="text-[11px] text-slate-400 truncate">
+                                  {ex.routine_notes}
+                                </div>
+                              )}
                             </div>
                           ))}
                         </div>

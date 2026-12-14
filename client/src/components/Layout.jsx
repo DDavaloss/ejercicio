@@ -84,7 +84,7 @@ export default function Layout({
           </button>
 
           <div className="flex items-center justify-between px-2 py-1 text-xs text-slate-400">
-            <span className="truncate">@{user?.username || 'ddavalos'}</span>
+            <span className="truncate">@{user?.username || 'usuario'}</span>
             <button
               type="button"
               onClick={onLogout}

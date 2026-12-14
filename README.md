@@ -8,7 +8,7 @@ Aplicación web personal de entrenamiento, progresiones de calistenia, seguimien
 - **Unidades duales siempre visibles:** captura por defecto en `lb` y `mi` con conversión instantánea a `kg` y `km` en toda la app.
 - **Tema Día / Noche automático:** cambia automáticamente según la hora local del dispositivo donde abres el navegador (Día `7:00–18:59`, Noche `19:00–6:59`), con selector manual (`Auto | Día | Noche`).
 - **Planes precargados:**
-  - **Plan Principal (6 días):** Empuje / Tirón / Pierna+Core × 2 combinando calistenia al inicio + máquinas de Planet Fitness.
+  - **Plan Principal (6 días):** Lun–Mié Bloque A (Smith, máquinas y poleas en Planet Fitness) + Jue–Sáb Bloque B (calistenia, Matrix Connexus/TRX y metabólico) + Domingo descanso, con RIR, alternativas y protocolo de calentamiento.
   - **Plan 2 (Full Body Calistenia):** para días en casa o alternar con clases de **Action Black**.
 - **Academia de Calistenia desde Cero:** 4 rutas (Empuje, Tirón, Core, Pierna) con animaciones SVG integradas, técnica y desbloqueo automático de niveles.
 - **Garmin Venu 2:** nombres exactos de Garmin Connect en cada ejercicio, modal **Vista Garmin** por rutina y script opcional `scripts/garmin_sync.py`.
@@ -47,7 +47,7 @@ git push
 Conéctate por SSH a tu Raspberry Pi, entra a la carpeta del proyecto y descarga los cambios:
 
 ```bash
-cd ~/ejercicio-ddavalos
+cd ~/ejercicio
 git pull
 ```
 
@@ -78,8 +78,8 @@ Solo necesitas guardar **2 cosas** (todo lo demás viene de GitHub):
 Requiere **Node.js `>= 22.13`** (usa `node:sqlite` nativo, sin compilar C++) o **Docker**.
 
 ```bash
-git clone https://github.com/TU_USUARIO/ejercicio-ddavalos.git
-cd ejercicio-ddavalos
+git clone https://github.com/TU_USUARIO/ejercicio-ddavalos.git ejercicio
+cd ~/ejercicio
 cp .env.example .env
 nano .env
 ```
@@ -125,3 +125,10 @@ En `/etc/cloudflared/config.yml` (ver `deploy/cloudflared-config.example.yml`) a
 ```
 
 Reinicia el servicio de `cloudflared` y verifica en Cloudflare DNS que exista el registro `CNAME` `ejercicio` apuntando a `<TUNNEL_ID>.cfargotunnel.com` (con proxy activado).
+
+---
+
+## 5. Registro de Cambios Recientes
+- **Programa 6 días Planet Fitness México:** Catálogo ampliado a 55 ejercicios (Smith, poleas, Matrix Connexus/TRX, Matrix Glute, Prone Leg Curl, banco romano, Captain's Chair, cuerda de batalla) y 6 rutinas Lunes–Sábado (Bloque A carga + Bloque B calisténico/metabólico) con RIR objetivo, alternativas, insignia `Hoy toca` y protocolo desplegable de preparación física (10–15 min).
+- **Tema Día / Noche automático:** Modo `Auto` según la hora local del dispositivo del navegador (`7:00–18:59` Día, `19:00–6:59` Noche) con selector manual `Auto | Día | Noche`.
+- **Nombre e inicio de sesión:** Título actualizado a **Ejercicios**, sin subtítulo de grasa y con campo de usuario vacío en el login (`placeholder="admin"`).

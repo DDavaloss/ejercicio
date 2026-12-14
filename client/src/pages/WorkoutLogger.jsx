@@ -49,6 +49,7 @@ export default function WorkoutLogger({
   // Blocks: [{ exercise: {...}, sets: [{ weight_lb, reps, duration_seconds, is_warmup }] }]
   const [blocks, setBlocks] = useState([]);
   const [expandedAnimId, setExpandedAnimId] = useState(null);
+  const [showWarmup, setShowWarmup] = useState(false);
   const [addExerciseId, setAddExerciseId] = useState('');
   const [garminModalRoutine, setGarminModalRoutine] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -107,7 +108,8 @@ export default function WorkoutLogger({
           is_timed: ex.is_timed,
           target_reps: ex.target_reps,
           target_sets: ex.target_sets,
-          rest_seconds: ex.rest_seconds
+          rest_seconds: ex.rest_seconds,
+          routine_notes: ex.routine_notes
         },
         sets
       };
@@ -322,6 +324,31 @@ export default function WorkoutLogger({
       {/* Rest Timer */}
       <RestTimer defaultSeconds={90} />
 
+      {/* Warmup & Cooldown Protocol */}
+      <div className="bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowWarmup((v) => !v)}
+          className="w-full px-4 py-3 flex items-center justify-between text-xs font-semibold text-slate-200 hover:bg-slate-800/50 transition-colors"
+        >
+          <span>Protocolo de Preparación (10–15 min) y Estiramiento Final</span>
+          {showWarmup ? <ChevronUp className="w-4 h-4 text-emerald-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+        </button>
+        {showWarmup && (
+          <div className="px-4 pb-4 pt-1 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
+            <div className="space-y-1.5">
+              <div><strong className="text-emerald-400">1. Calentamiento (3–5 min):</strong> Caminadora ligera, bici o cuerda suave.</div>
+              <div><strong className="text-emerald-400">2. Movilidad (3–4 min):</strong> Rotaciones escapulares, band pull-aparts, rotaciones torácicas y dorsiflexión de tobillo.</div>
+              <div><strong className="text-emerald-400">3. Activación (2–3 min):</strong> Empuje: scapular push-ups + rotaciones externas · Tirón: retracciones colgado/face pull · Pierna: glute bridge 2s + hollow 20s.</div>
+            </div>
+            <div className="space-y-1.5">
+              <div><strong className="text-sky-400">4. Series de aproximación (1er ejercicio):</strong> 45% × 8-10 reps → 65% × 4-5 reps → 80% × 2-3 reps (RIR 4-5).</div>
+              <div><strong className="text-sky-400">5. Cierre (3–5 min):</strong> Estiramientos estáticos suaves de 20–30 s por músculo trabajado con respiración calmada.</div>
+            </div>
+          </div>
+        )}
+      </div>
+
       <form onSubmit={handleSaveWorkout} className="space-y-5">
         {/* Session metadata card */}
         <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-4">
@@ -480,6 +507,14 @@ export default function WorkoutLogger({
                         Garmin: {ex.garmin_name}
                       </span>
                     </div>
+
+                    {(ex.routine_notes || ex.target_reps) && (
+                      <div className="text-[11px] text-emerald-300/90 mt-1">
+                        Meta: <span className="font-mono">{ex.target_sets || blk.sets.length}×{ex.target_reps || '10-12'}</span>
+                        {ex.rest_seconds ? ` · Desc. ${ex.rest_seconds}s` : ''}
+                        {ex.routine_notes ? ` · ${ex.routine_notes}` : ''}
+                      </div>
+                    )}
 
                     {prev ? (
                       <div className="text-xs text-slate-400 mt-1 flex items-center gap-1.5 flex-wrap">

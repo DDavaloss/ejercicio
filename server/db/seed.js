@@ -601,63 +601,350 @@ const SEED_EXERCISES = [
     tips: 'Registra duración, calorías de tu Garmin Venu 2 y esfuerzo (RPE) para controlar la fatiga semanal.',
     is_bodyweight: 1,
     is_timed: 1
+  },
+
+  // === PLANET FITNESS MÉXICO (EQUIPAMIENTO CONFIRMADO) ===
+  {
+    slug: 'pf-incline-smith-press',
+    name: 'Press Inclinado en Smith',
+    garmin_name: 'Smith Machine Incline Bench Press',
+    garmin_category: 'Bench Press',
+    environment: 'planet_fitness',
+    muscle_group: 'Pecho / Hombros',
+    equipment: 'Máquina Smith (PF)',
+    animation_key: 'bench_press',
+    instructions: 'Banco a 30–45° bajo la barra Smith. Retrae escápulas, baja controlado al pecho superior y empuja sin perder tensión.',
+    tips: 'Principales: pectoral superior. Secundarios: deltoides anterior y tríceps. Alt: press inclinado con mancuernas.',
+    is_bodyweight: 0,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-flat-db-press',
+    name: 'Press Plano con Mancuernas',
+    garmin_name: 'Dumbbell Bench Press',
+    garmin_category: 'Bench Press',
+    environment: 'planet_fitness',
+    muscle_group: 'Pecho',
+    equipment: 'Mancuernas + Banco Plano',
+    animation_key: 'bench_press',
+    instructions: 'Acostado en banco plano, pies firmes al piso, codos a ~45° del torso. Baja a la línea media del pecho y empuja arriba.',
+    tips: 'Alt: TRX Chest Press en estación Connexus o press plano en Smith.',
+    is_bodyweight: 0,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-cable-crossover',
+    name: 'Cruces en Polea (Altura Media/Baja)',
+    garmin_name: 'Cable Crossover',
+    garmin_category: 'Flye',
+    environment: 'planet_fitness',
+    muscle_group: 'Pecho',
+    equipment: 'Torres Multifunción de Poleas (PF)',
+    animation_key: 'chest_fly',
+    instructions: 'Da un paso adelante para estabilizar, codos ligeramente flexionados y junta las manos al frente apretando el pectoral 1 segundo.',
+    tips: 'Alt: aperturas con mancuernas en banco plano.',
+    is_bodyweight: 0,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-smith-row',
+    name: 'Remo en Smith (Torso Inclinado)',
+    garmin_name: 'Smith Machine Bent-Over Row',
+    garmin_category: 'Row',
+    environment: 'planet_fitness',
+    muscle_group: 'Espalda',
+    equipment: 'Máquina Smith (PF)',
+    animation_key: 'cable_row',
+    instructions: 'Inclina el torso ~45° con espalda neutra y abdomen firme. Jala la barra hacia el ombligo/abdomen bajo juntando escápulas.',
+    tips: 'Alt: remo con mancuernas pecho apoyado en banco inclinado.',
+    is_bodyweight: 0,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-prone-leg-curl',
+    name: 'Curl Femoral Tumbado (Prone Leg Curl)',
+    garmin_name: 'Lying Leg Curl',
+    garmin_category: 'Deadlift',
+    environment: 'planet_fitness',
+    muscle_group: 'Piernas',
+    equipment: 'Máquina Prone Leg Curl (PF)',
+    animation_key: 'leg_press',
+    instructions: 'Alinea las rodillas con el eje de la máquina, mantén la cadera pegada al banco y flexiona llevando talones hacia glúteos.',
+    tips: 'Alt: TRX Hamstring Curl en Connexus o peso muerto rumano con mancuernas.',
+    is_bodyweight: 0,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-back-extension',
+    name: 'Banco Romano / Extensión de Espalda',
+    garmin_name: 'Back Extension',
+    garmin_category: 'Core',
+    environment: 'planet_fitness',
+    muscle_group: 'Espalda Baja / Glúteo',
+    equipment: 'Banco Romano (PF)',
+    animation_key: 'rdl',
+    instructions: 'Ajusta el apoyo bajo la cadera. Baja flexionando desde la cadera con espalda neutra y sube apretando glúteos e isquios sin hiperextender la lumbar.',
+    tips: 'Alt: peso muerto rumano con mancuernas o hip thrust en Smith.',
+    is_bodyweight: 1,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-ab-bench-crunch',
+    name: 'Banco Declinado de Abdomen / Máquina con Discos',
+    garmin_name: 'Decline Crunch',
+    garmin_category: 'Crunch',
+    environment: 'planet_fitness',
+    muscle_group: 'Core',
+    equipment: 'Banco Declinado / Plate-Loaded Ab Crunch (PF)',
+    animation_key: 'hollow_hold',
+    instructions: 'Enfócate en enrollar la columna llevando las costillas hacia la pelvis (flexión espinal), evitando tirar del cuello o solo doblar la cadera.',
+    tips: 'Alt: Ab wheel / TRX Rollout controlado.',
+    is_bodyweight: 0,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-smith-shoulder-press',
+    name: 'Press de Hombro en Smith o Mancuernas',
+    garmin_name: 'Smith Machine Overhead Press',
+    garmin_category: 'Shoulder Press',
+    environment: 'planet_fitness',
+    muscle_group: 'Hombros',
+    equipment: 'Máquina Smith / Mancuernas',
+    animation_key: 'lateral_raise',
+    instructions: 'Banco casi vertical (75–85°), abdomen apretado sin arquear la espalda baja. Empuja sobre la cabeza hasta extender sin encoger trapecios.',
+    tips: 'Alt: Pike push-ups o press con banda/kettlebell en Connexus.',
+    is_bodyweight: 0,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-overhead-triceps-cable',
+    name: 'Extensión de Tríceps Sobre Cabeza en Polea',
+    garmin_name: 'Cable Overhead Triceps Extension',
+    garmin_category: 'Triceps Extension',
+    environment: 'planet_fitness',
+    muscle_group: 'Tríceps',
+    equipment: 'Polea con Cuerda (PF)',
+    animation_key: 'triceps_pushdown',
+    instructions: 'De espaldas a la polea, codos apuntando al frente/arriba. Flexiona profundo detrás de la cabeza y extiende por completo.',
+    tips: 'Enfatiza la cabeza larga del tríceps. Alt: extensión con banda anclada alta.',
+    is_bodyweight: 0,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-connexus-metcon',
+    name: 'Acondicionamiento Metabólico (Cuerda de Batalla / HIIT)',
+    garmin_name: 'Battle Rope',
+    garmin_category: 'Cardio',
+    environment: 'planet_fitness',
+    muscle_group: 'Cardio / Full Body',
+    equipment: 'Estación Matrix Connexus (PF)',
+    animation_key: 'hiit',
+    instructions: '4 rondas de 30 s trabajo intenso por 30 s pausa. Mantén postura atlética y abdomen firme moviendo la cuerda con ritmo continuo.',
+    tips: 'Esfuerzo objetivo 7.5–8/10. Alt: burpees modificados, remadora o caminadora inclinada.',
+    is_bodyweight: 1,
+    is_timed: 1
+  },
+  {
+    slug: 'pf-cable-pullover',
+    name: 'Pull-Over en Polea Alta',
+    garmin_name: 'Straight-Arm Pulldown',
+    garmin_category: 'Pull-Up',
+    environment: 'planet_fitness',
+    muscle_group: 'Espalda',
+    equipment: 'Polea Alta con Cuerda/Barra (PF)',
+    animation_key: 'lat_pulldown',
+    instructions: 'Brazos casi rectos (codos bloqueados suavemente), inclina un poco el torso y lleva la barra/cuerda hacia los muslos apretando dorsales.',
+    tips: 'Alt: pull-over con mancuerna en banco plano.',
+    is_bodyweight: 0,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-incline-biceps-curl',
+    name: 'Curl de Bíceps en Banco Inclinado o Polea',
+    garmin_name: 'Incline Dumbbell Curl',
+    garmin_category: 'Curl',
+    environment: 'planet_fitness',
+    muscle_group: 'Bíceps',
+    equipment: 'Banco Inclinado + Mancuernas / Polea',
+    animation_key: 'bicep_curl',
+    instructions: 'Espalda pegada al banco a 45° dejando colgar los brazos atrás para máximo estiramiento del bíceps. Sube sin adelantar los codos.',
+    tips: 'Alt: curl martillo con mancuernas.',
+    is_bodyweight: 0,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-connexus-pallof',
+    name: 'Anti-Rotación con Banda (Pallof Press / Woodchop)',
+    garmin_name: 'Pallof Press',
+    garmin_category: 'Core',
+    environment: 'planet_fitness',
+    muscle_group: 'Core / Oblicuos',
+    equipment: 'Bandas Ancladas en Matrix Connexus (PF)',
+    animation_key: 'cable_row',
+    instructions: 'De lado al anclaje, sostén la banda al centro del pecho con tensión lateral y extiende los brazos al frente resistiendo que el torso gire.',
+    tips: 'Alt: ab wheel o plancha con desplazamiento.',
+    is_bodyweight: 1,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-matrix-glute',
+    name: 'Máquina de Glúteo (Matrix Glute) / Hip Thrust',
+    garmin_name: 'Glute Kickback Machine',
+    garmin_category: 'Hip Raise',
+    environment: 'planet_fitness',
+    muscle_group: 'Glúteo',
+    equipment: 'Máquina Matrix Glute / Smith (PF)',
+    animation_key: 'lunge',
+    instructions: 'Empuja la plataforma hacia atrás/arriba enfocando la contracción en el glúteo mayor sin arquear la espalda baja.',
+    tips: 'Alt: hip thrust en Smith o puente de glúteo a una pierna en colchoneta.',
+    is_bodyweight: 0,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-trx-hamstring-curl',
+    name: 'TRX Hamstring Curl (Connexus)',
+    garmin_name: 'Suspended Hamstring Curl',
+    garmin_category: 'Deadlift',
+    environment: 'calisthenics',
+    muscle_group: 'Piernas / Glúteo',
+    equipment: 'TRX en Matrix Connexus (PF)',
+    animation_key: 'leg_press',
+    instructions: 'Acostado boca arriba con talones en los estribos TRX, eleva la cadera en puente y flexiona rodillas acercando talones a glúteos.',
+    tips: 'Alt: curl femoral tumbado/sentado en máquina o RDL ligero con mancuernas.',
+    is_bodyweight: 1,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-captains-chair-raises',
+    name: 'Elevaciones de Piernas en Torre / Barra',
+    garmin_name: "Captain's Chair Leg Raise",
+    garmin_category: 'Core',
+    environment: 'calisthenics',
+    muscle_group: 'Core',
+    equipment: "Torre Libre Captain's Chair / Barra Connexus",
+    animation_key: 'hanging_raise',
+    instructions: 'Sube rodillas o piernas rectas enrollando la pelvis hacia arriba al final y baja controlado evitando cualquier balanceo.',
+    tips: 'Alt: leg raises en colchoneta.',
+    is_bodyweight: 1,
+    is_timed: 0
+  },
+  {
+    slug: 'pf-interval-cardio',
+    name: 'Acondicionamiento Interválico (Cuerda / Correr / Bici)',
+    garmin_name: 'HIIT',
+    garmin_category: 'Cardio',
+    environment: 'cardio',
+    muscle_group: 'Cardio / Piernas',
+    equipment: 'Cuerda / Caminadora / Bici Estática',
+    animation_key: 'treadmill',
+    instructions: '8–10 intervalos de 25–30 s a ritmo rápido por 35–45 s de recuperación suave (esfuerzo 8–8.5/10). Descanso 2–3 min al final.',
+    tips: 'Registra distancia en millas (mi) si usas caminadora o bici.',
+    is_bodyweight: 1,
+    is_timed: 1
   }
 ];
 
 const SEED_ROUTINES = [
   {
-    slug: 'ppl-push-cal-pf',
-    name: 'Día 1 y 4 — Empuje (Calistenia + Planet Fitness)',
+    slug: 'pf-lun-empuje-a',
+    name: 'Lunes — Empuje A (Carga y Poleas)',
     plan_group: 'plan_principal_6d',
-    day_label: 'Días 1 & 4 · Pecho / Hombro / Tríceps',
+    day_label: 'Lunes · Bloque A · Pecho / Hombro / Tríceps',
     workout_type: 'gym',
     default_location: 'Planet Fitness',
-    description: 'Empiezas fresco con técnica de empuje en calistenia y cierras con hipertrofia en máquinas y mancuernas de Planet Fitness.',
+    description: 'Bloque A de fuerza e hipertrofia en Smith, mancuernas y poleas. Pectoral superior/medio, deltoides lateral y tríceps.',
     sort_order: 1,
     exercises: [
-      { slug: 'cal-push-incline', target_sets: 3, target_reps: '12-15', rest_seconds: 90, notes: 'Calistenia base (sube a Flexiones Estrictas al dominar)' },
-      { slug: 'pf-incline-db-press', target_sets: 3, target_reps: '8-12', rest_seconds: 120 },
-      { slug: 'pf-pec-deck', target_sets: 3, target_reps: '12-15', rest_seconds: 75 },
-      { slug: 'pf-lateral-raise', target_sets: 4, target_reps: '12-15', rest_seconds: 60 },
-      { slug: 'pf-assisted-dip', target_sets: 3, target_reps: '8-12', rest_seconds: 90, notes: 'Baja el contrapeso poco a poco hasta hacer fondos libres' },
-      { slug: 'pf-triceps-pushdown', target_sets: 3, target_reps: '12-15', rest_seconds: 60 }
+      { slug: 'pf-incline-smith-press', target_sets: 4, target_reps: '6-10', rest_seconds: 150, notes: 'RIR 2-3 · Alt: Press inclinado con mancuernas' },
+      { slug: 'pf-flat-db-press', target_sets: 3, target_reps: '8-12', rest_seconds: 120, notes: 'RIR 2 · Alt: TRX Chest Press (Connexus) o Smith plano' },
+      { slug: 'pf-cable-crossover', target_sets: 3, target_reps: '12-15', rest_seconds: 75, notes: 'RIR 1-2 · Alt: Aperturas con mancuernas en banco' },
+      { slug: 'pf-lateral-raise', target_sets: 4, target_reps: '12-15', rest_seconds: 75, notes: 'RIR 1-2 · Polea o mancuerna · Alt: Banda anclada' },
+      { slug: 'pf-triceps-pushdown', target_sets: 3, target_reps: '10-15', rest_seconds: 75, notes: 'RIR 1-2 · Cuerda/barra · Alt: Copa con mancuerna' }
     ]
   },
   {
-    slug: 'ppl-pull-cal-pf',
-    name: 'Día 2 y 5 — Tirón (Calistenia + Planet Fitness)',
+    slug: 'pf-mar-tiron-a',
+    name: 'Martes — Tirón A (Carga y Poleas)',
     plan_group: 'plan_principal_6d',
-    day_label: 'Días 2 & 5 · Espalda / Bíceps / Agarre',
+    day_label: 'Martes · Bloque A · Espalda / Bíceps / Hombro Post.',
     workout_type: 'gym',
     default_location: 'Planet Fitness',
-    description: 'Construye fuerza real de barra desde cero (Dead Hang + Remo Invertido) y gana amplitud/grosor en poleas.',
+    description: 'Bloque A de tracción con carga guiada y poleas: dorsal, espalda media, deltoides posterior y bíceps.',
     sort_order: 2,
     exercises: [
-      { slug: 'cal-pull-deadhang', target_sets: 3, target_reps: '30-45s', target_seconds: 40, rest_seconds: 60, notes: 'Activa agarre y descomprime hombros' },
-      { slug: 'cal-pull-inverted-row', target_sets: 3, target_reps: '8-12', rest_seconds: 90, notes: 'Usa la barra Smith a la altura de tu cintura' },
-      { slug: 'pf-lat-pulldown', target_sets: 3, target_reps: '10-12', rest_seconds: 90 },
-      { slug: 'pf-seated-cable-row', target_sets: 3, target_reps: '10-12', rest_seconds: 90 },
-      { slug: 'pf-face-pull', target_sets: 3, target_reps: '15', rest_seconds: 60 },
-      { slug: 'pf-db-biceps-curl', target_sets: 3, target_reps: '10-12', rest_seconds: 60 }
+      { slug: 'pf-lat-pulldown', target_sets: 4, target_reps: '8-12', rest_seconds: 150, notes: 'RIR 2-3 · Prono/neutro · Alt: Dominadas asistidas' },
+      { slug: 'pf-seated-cable-row', target_sets: 3, target_reps: '8-12', rest_seconds: 120, notes: 'RIR 2 · Alt: Remo con mancuerna apoyado en banco' },
+      { slug: 'pf-smith-row', target_sets: 3, target_reps: '8-10', rest_seconds: 120, notes: 'RIR 2 · Torso inclinado · Alt: Remo pecho apoyado' },
+      { slug: 'pf-face-pull', target_sets: 3, target_reps: '12-15', rest_seconds: 75, notes: 'RIR 1-2 · Polea alta · Alt: Pájaros con mancuerna' },
+      { slug: 'pf-db-biceps-curl', target_sets: 3, target_reps: '10-15', rest_seconds: 75, notes: 'RIR 1-2 · Mancuernas o polea · Alt: Banda Connexus' }
     ]
   },
   {
-    slug: 'ppl-legs-core-cardio',
-    name: 'Día 3 y 6 — Pierna + Core + Cardio',
+    slug: 'pf-mie-pierna-a',
+    name: 'Miércoles — Pierna y Core A',
     plan_group: 'plan_principal_6d',
-    day_label: 'Días 3 & 6 · Pierna / Abdomen / Quema Grasa',
+    day_label: 'Miércoles · Bloque A · Prensa / Cadena Post. / Abdomen',
     workout_type: 'gym',
     default_location: 'Planet Fitness',
-    description: 'Fuerza e hipertrofia de tren inferior, progresión de Core calisténico y cierre cardiovascular en millas/km para bajar a 12% grasa.',
+    description: 'Bloque A de tren inferior y estabilidad: prensa, curl femoral tumbado, banco romano y core anti-extensión.',
     sort_order: 3,
     exercises: [
-      { slug: 'cal-legs-bulgarian', target_sets: 3, target_reps: '10/lado', rest_seconds: 90 },
-      { slug: 'pf-leg-press', target_sets: 3, target_reps: '10-12', rest_seconds: 120 },
-      { slug: 'pf-db-rdl', target_sets: 3, target_reps: '10-12', rest_seconds: 90 },
-      { slug: 'pf-leg-extension', target_sets: 3, target_reps: '12-15', rest_seconds: 60 },
-      { slug: 'pf-seated-leg-curl', target_sets: 3, target_reps: '12-15', rest_seconds: 60 },
-      { slug: 'cal-core-plank', target_sets: 3, target_reps: '45-60s', target_seconds: 45, rest_seconds: 45 },
-      { slug: 'cardio-treadmill-incline', target_sets: 1, target_reps: '20-30m', target_seconds: 1500, rest_seconds: 0, notes: 'Registra distancia en millas (mi) al terminar' }
+      { slug: 'pf-leg-press', target_sets: 4, target_reps: '8-12', rest_seconds: 150, notes: 'RIR 2-3 · Pies colocación media · Alt: Sentadilla en Smith' },
+      { slug: 'pf-prone-leg-curl', target_sets: 3, target_reps: '10-15', rest_seconds: 90, notes: 'RIR 1-2 · Alt: TRX Hamstring Curl o RDL mancuernas' },
+      { slug: 'pf-back-extension', target_sets: 3, target_reps: '10-12', rest_seconds: 105, notes: 'RIR 2 · Banco romano o RDL · Alt: Hip thrust en Smith' },
+      { slug: 'pf-ab-bench-crunch', target_sets: 3, target_reps: '10-15', rest_seconds: 75, notes: 'RIR 1-2 · Banco declinado o discos · Alt: Ab wheel / TRX' },
+      { slug: 'cal-core-hollow', target_sets: 3, target_reps: '25-45s', target_seconds: 35, rest_seconds: 60, notes: 'RIR 2 · Lumbar pegada al suelo · Alt: Hollow body rocks' }
+    ]
+  },
+  {
+    slug: 'pf-jue-empuje-b',
+    name: 'Jueves — Empuje B (Calisténico y Metabólico)',
+    plan_group: 'plan_principal_6d',
+    day_label: 'Jueves · Bloque B · Calistenia / Connexus / Metabólico',
+    workout_type: 'calisthenics',
+    default_location: 'Planet Fitness (Connexus)',
+    description: 'Bloque B calisténico: fondos en torre libre/asistida, progresión de flexiones, hombro vertical y cierre metabólico.',
+    sort_order: 4,
+    exercises: [
+      { slug: 'cal-push-dips', target_sets: 4, target_reps: '6-12', rest_seconds: 150, notes: 'RIR 2 · Torre libre o asistida · Alt: Press Smith' },
+      { slug: 'cal-push-standard', target_sets: 4, target_reps: '10-25', rest_seconds: 105, notes: 'RIR 1-2 · Progresión asignada · Alt: Declinadas o TRX' },
+      { slug: 'pf-smith-shoulder-press', target_sets: 3, target_reps: '8-12', rest_seconds: 105, notes: 'RIR 2 · Smith o mancuernas · Alt: Pike push-ups' },
+      { slug: 'pf-overhead-triceps-cable', target_sets: 3, target_reps: '12-15', rest_seconds: 75, notes: 'RIR 1-2 · Cabeza larga en polea · Alt: Banda alta' },
+      { slug: 'pf-connexus-metcon', target_sets: 4, target_reps: '30s/30s', target_seconds: 30, rest_seconds: 60, notes: 'Esfuerzo 7.5-8/10 · 4 rondas · Cuerda batalla / remadora / cinta' }
+    ]
+  },
+  {
+    slug: 'pf-vie-tiron-b',
+    name: 'Viernes — Tirón B (Calisténico y Tracción)',
+    plan_group: 'plan_principal_6d',
+    day_label: 'Viernes · Bloque B · Barra Connexus / TRX / Anti-rotación',
+    workout_type: 'calisthenics',
+    default_location: 'Planet Fitness (Connexus)',
+    description: 'Bloque B de calistenia en barra multiagarre Connexus, remo invertido/TRX, pull-over y core anti-rotación.',
+    sort_order: 5,
+    exercises: [
+      { slug: 'cal-pull-strict', target_sets: 4, target_reps: '6-12', rest_seconds: 150, notes: 'RIR 2 · Barra Connexus o asistida · Alt: Jalón neutro' },
+      { slug: 'cal-pull-inverted-row', target_sets: 3, target_reps: '8-15', rest_seconds: 105, notes: 'RIR 1-2 · En Smith o TRX · Alt: Remo con mancuernas' },
+      { slug: 'pf-cable-pullover', target_sets: 3, target_reps: '12-15', rest_seconds: 75, notes: 'RIR 1-2 · Polea alta cuerda/barra · Alt: Pull-over mancuerna' },
+      { slug: 'pf-incline-biceps-curl', target_sets: 3, target_reps: '10-15', rest_seconds: 75, notes: 'RIR 1-2 · Banco inclinado o polea · Alt: Curl martillo' },
+      { slug: 'pf-connexus-pallof', target_sets: 3, target_reps: '10-14/lado', rest_seconds: 60, notes: 'RIR 2 · Pallof press / woodchop · Alt: Ab wheel o plancha' }
+    ]
+  },
+  {
+    slug: 'pf-sab-pierna-b',
+    name: 'Sábado — Pierna, Core y Acondicionamiento B',
+    plan_group: 'plan_principal_6d',
+    day_label: 'Sábado · Bloque B · Glúteo / TRX / Intervalos',
+    workout_type: 'gym',
+    default_location: 'Planet Fitness (Connexus)',
+    description: 'Bloque B: sentadilla Smith/kettlebell, Matrix Glute, TRX Hamstring Curl, elevaciones en torre y cardio interválico.',
+    sort_order: 6,
+    exercises: [
+      { slug: 'pf-smith-squat', target_sets: 3, target_reps: '10-15', rest_seconds: 120, notes: 'RIR 2 · Sentadilla Smith o goblet kettlebell · Alt: Prensa' },
+      { slug: 'pf-matrix-glute', target_sets: 3, target_reps: '12-15', rest_seconds: 90, notes: 'RIR 1-2 · Matrix Glute o hip thrust Smith · Alt: Puente 1 pierna' },
+      { slug: 'pf-trx-hamstring-curl', target_sets: 3, target_reps: '10-15', rest_seconds: 75, notes: 'RIR 1-2 · TRX Connexus o curl femoral · Alt: RDL ligero' },
+      { slug: 'pf-captains-chair-raises', target_sets: 4, target_reps: '8-15', rest_seconds: 75, notes: 'RIR 1-2 · Torre libre o barra · Alt: Leg raises colchoneta' },
+      { slug: 'pf-interval-cardio', target_sets: 8, target_reps: '25-30s', target_seconds: 30, rest_seconds: 40, notes: '8-10 intervalos (8-8.5/10) · Cuerda, correr o bici' }
     ]
   },
   {
@@ -668,7 +955,7 @@ const SEED_ROUTINES = [
     workout_type: 'calisthenics',
     default_location: 'Casa',
     description: 'Todo el cuerpo en una sesión con progresiones de nivel inicial. Ideal para entrenar en casa o alternar con Action Black.',
-    sort_order: 4,
+    sort_order: 7,
     exercises: [
       { slug: 'cal-push-incline', target_sets: 3, target_reps: '10-15', rest_seconds: 90 },
       { slug: 'cal-pull-deadhang', target_sets: 3, target_reps: '30-45s', target_seconds: 35, rest_seconds: 60 },
@@ -684,7 +971,7 @@ const SEED_ROUTINES = [
     workout_type: 'calisthenics',
     default_location: 'Casa / Parque',
     description: 'Segunda variación Full Body para trabajar todo el cuerpo con mayor reto en empuje, tirón horizontal, pierna unilateral y hollow hold.',
-    sort_order: 5,
+    sort_order: 8,
     exercises: [
       { slug: 'cal-push-standard', target_sets: 3, target_reps: '8-15', rest_seconds: 90 },
       { slug: 'cal-pull-inverted-row', target_sets: 3, target_reps: '8-12', rest_seconds: 90 },
@@ -700,7 +987,7 @@ const SEED_ROUTINES = [
     workout_type: 'class',
     default_location: 'Action Black',
     description: 'Plantilla para registrar tus clases híbridas de cardio y fuerza junto con calorías, distancia y esfuerzo.',
-    sort_order: 6,
+    sort_order: 9,
     exercises: [
       { slug: 'class-action-black', target_sets: 1, target_reps: '45-50m', target_seconds: 2700, rest_seconds: 0 }
     ]
@@ -711,7 +998,7 @@ export function seedDatabase(db) {
   // 1. Seed default admin user if no users exist
   const userCount = db.prepare('SELECT COUNT(*) as count FROM users').get().count;
   if (userCount === 0) {
-    const username = (process.env.ADMIN_USER || 'ddavalos').trim();
+    const username = (process.env.ADMIN_USER || 'admin').trim();
     const password = process.env.ADMIN_PASS || 'ejercicio2026';
     const passwordHash = bcrypt.hashSync(password, 10);
     const apiToken = crypto.randomBytes(24).toString('hex');
@@ -723,8 +1010,19 @@ export function seedDatabase(db) {
   // 2. Seed default user goals
   db.prepare(`
     INSERT OR IGNORE INTO user_goals (
-      id, start_bf_pct, target_bf_pct, weekly_workout_target, preferred_weight_unit, preferred_distance_unit
-    ) VALUES (1, 16.6, 12.0, 6, 'lb', 'mi')
+      id, start_bf_pct, target_bf_pct, start_weight_lb, weekly_workout_target, preferred_weight_unit, preferred_distance_unit
+    ) VALUES (1, 16.6, 12.0, 143.3, 6, 'lb', 'mi')
+  `).run();
+  db.prepare(`
+    UPDATE user_goals
+    SET start_weight_lb = 143.3
+    WHERE id = 1 AND start_weight_lb IS NULL
+  `).run();
+
+  // Upgrade path: remove only the 3 old generic PPL placeholder templates so existing DBs receive Lunes-Sábado PF México routines
+  db.prepare(`
+    DELETE FROM routines
+    WHERE slug IN ('ppl-push-cal-pf', 'ppl-pull-cal-pf', 'ppl-legs-core-cardio')
   `).run();
 
   // 3. Seed exercises idempotently

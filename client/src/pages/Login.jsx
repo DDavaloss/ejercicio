@@ -4,7 +4,7 @@ import { apiFetch } from '../api/client.js';
 import ThemeSwitcher from '../components/ThemeSwitcher.jsx';
 
 export default function Login({ onSuccess, themeMode, resolvedTheme, onCycleTheme }) {
-  const [username, setUsername] = useState('ddavalos');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -55,6 +55,7 @@ export default function Login({ onSuccess, themeMode, resolvedTheme, onCycleThem
                 autoComplete="username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
+                placeholder="admin"
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
               />
             </div>
