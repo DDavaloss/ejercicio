@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from './api/client.js';
+import { useTheme } from './utils/theme.js';
 import Layout from './components/Layout.jsx';
 import UnitCheatSheetModal from './components/UnitCheatSheetModal.jsx';
 import Login from './pages/Login.jsx';
@@ -17,6 +18,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [initialRoutine, setInitialRoutine] = useState(null);
   const [converterOpen, setConverterOpen] = useState(false);
+  const { mode: themeMode, resolved: resolvedTheme, setMode: setThemeMode, cycleMode: cycleThemeMode } = useTheme();
 
   useEffect(() => {
     apiFetch('/api/auth/me')
@@ -46,13 +48,20 @@ export default function App() {
   if (checkingAuth) {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
-        Cargando ejercicio.ddavalos.me...
+        Cargando Ejercicios...
       </div>
     );
   }
 
   if (!user) {
-    return <Login onSuccess={(u) => setUser(u)} />;
+    return (
+      <Login
+        onSuccess={(u) => setUser(u)}
+        themeMode={themeMode}
+        resolvedTheme={resolvedTheme}
+        onCycleTheme={cycleThemeMode}
+      />
+    );
   }
 
   return (
@@ -62,6 +71,10 @@ export default function App() {
       user={user}
       onLogout={handleLogout}
       onOpenConverter={() => setConverterOpen(true)}
+      themeMode={themeMode}
+      resolvedTheme={resolvedTheme}
+      onChangeTheme={setThemeMode}
+      onCycleTheme={cycleThemeMode}
     >
       {activeTab === 'dashboard' && (
         <Dashboard onStartRoutine={handleStartRoutine} onNavigate={setActiveTab} />

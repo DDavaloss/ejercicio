@@ -370,7 +370,7 @@ export default function ExerciseAnimator({
               strokeLinejoin="round"
             />
             {/* Head */}
-            <circle cx={pose.head[0]} cy={pose.head[1]} r="9" fill="#f8fafc" stroke="#10b981" strokeWidth="2.5" />
+            <circle cx={pose.head[0]} cy={pose.head[1]} r="9" fill="var(--color-slate-100)" stroke="#10b981" strokeWidth="2.5" />
             {/* Joint highlight dots */}
             <circle cx={pose.sh[0]} cy={pose.sh[1]} r="3.5" fill="#fbbf24" />
             <circle cx={pose.hip[0]} cy={pose.hip[1]} r="3.5" fill="#fbbf24" />

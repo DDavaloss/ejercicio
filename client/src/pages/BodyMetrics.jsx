@@ -219,7 +219,7 @@ export default function BodyMetrics({ user }) {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={data.metrics}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-slate-800)" />
                 <XAxis dataKey="date" stroke="#64748b" fontSize={11} />
                 <YAxis yAxisId="left" stroke="#fbbf24" fontSize={11} unit="%" domain={['auto', 'auto']} />
                 <YAxis yAxisId="right" orientation="right" stroke="#10b981" fontSize={11} unit=" lb" domain={['auto', 'auto']} />

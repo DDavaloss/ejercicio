@@ -9,6 +9,7 @@ import {
   LogOut,
   ArrowLeftRight
 } from 'lucide-react';
+import ThemeSwitcher from './ThemeSwitcher.jsx';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Inicio', icon: LayoutDashboard },
@@ -26,6 +27,10 @@ export default function Layout({
   user,
   onLogout,
   onOpenConverter,
+  themeMode,
+  resolvedTheme,
+  onChangeTheme,
+  onCycleTheme,
   children
 }) {
   return (
@@ -37,10 +42,7 @@ export default function Layout({
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-slate-950 font-black text-lg">
               E
             </div>
-            <div>
-              <div className="font-bold text-slate-100 leading-tight">ejercicio.ddavalos</div>
-              <div className="text-[11px] text-emerald-400 font-medium">16.6% → 12.0% Grasa</div>
-            </div>
+            <div className="font-bold text-slate-100 leading-tight text-base">Ejercicios</div>
           </div>
         </div>
 
@@ -67,6 +69,11 @@ export default function Layout({
         </nav>
 
         <div className="p-3 border-t border-slate-800/80 space-y-2">
+          <ThemeSwitcher
+            mode={themeMode}
+            resolved={resolvedTheme}
+            onChange={onChangeTheme}
+          />
           <button
             type="button"
             onClick={onOpenConverter}
@@ -97,9 +104,15 @@ export default function Layout({
           <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-slate-950 font-black text-sm">
             E
           </div>
-          <span className="font-bold text-sm text-slate-100">ejercicio.ddavalos.me</span>
+          <span className="font-bold text-sm text-slate-100">Ejercicios</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <ThemeSwitcher
+            compact
+            mode={themeMode}
+            resolved={resolvedTheme}
+            onCycle={onCycleTheme}
+          />
           <button
             type="button"
             onClick={onOpenConverter}

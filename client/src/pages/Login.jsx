@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Lock, User, Dumbbell, Loader2 } from 'lucide-react';
 import { apiFetch } from '../api/client.js';
+import ThemeSwitcher from '../components/ThemeSwitcher.jsx';
 
-export default function Login({ onSuccess }) {
+export default function Login({ onSuccess, themeMode, resolvedTheme, onCycleTheme }) {
   const [username, setUsername] = useState('ddavalos');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -26,16 +27,21 @@ export default function Login({ onSuccess }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 relative">
+      <div className="absolute top-4 right-4">
+        <ThemeSwitcher
+          compact
+          mode={themeMode}
+          resolved={resolvedTheme}
+          onCycle={onCycleTheme}
+        />
+      </div>
       <div className="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col items-center text-center mb-6">
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-slate-950 mb-3 shadow-lg shadow-emerald-500/20">
             <Dumbbell className="w-7 h-7" />
           </div>
-          <h1 className="text-xl font-bold text-slate-100">ejercicio.ddavalos.me</h1>
-          <p className="text-xs text-slate-400 mt-1">
-            Planet Fitness · Calistenia · Recomposición 16.6% → 12%
-          </p>
+          <h1 className="text-xl font-bold text-slate-100">Ejercicios</h1>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

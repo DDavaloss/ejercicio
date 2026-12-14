@@ -99,7 +99,7 @@ export default function Progress() {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={stats.exerciseSeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-slate-800)" />
                 <XAxis dataKey="date" stroke="#64748b" fontSize={11} />
                 <YAxis stroke="#64748b" fontSize={11} unit=" lb" />
                 <Tooltip content={<DualChartTooltip />} />
@@ -138,7 +138,7 @@ export default function Progress() {
             <div className="h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={stats.weeklyVolume}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--color-slate-800)" />
                   <XAxis dataKey="week" stroke="#64748b" fontSize={10} />
                   <YAxis stroke="#64748b" fontSize={10} />
                   <Tooltip content={<DualChartTooltip />} />

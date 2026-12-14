@@ -1,10 +1,28 @@
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
     <meta name="theme-color" content="#090d16" />
-    <title>ejercicio.ddavalos.me — Entrenamiento & Recomposición</title>
+    <title>Ejercicios — Entrenamiento Personal</title>
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('ej_theme_mode') || 'auto';
+          var resolved = mode;
+          if (mode !== 'light' && mode !== 'dark') {
+            var h = new Date().getHours();
+            resolved = h >= 7 && h < 19 ? 'light' : 'dark';
+          }
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(resolved);
+          root.style.colorScheme = resolved;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', resolved === 'light' ? '#f1f5f9' : '#090d16');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
     <div id="root"></div>

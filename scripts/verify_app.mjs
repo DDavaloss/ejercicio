@@ -65,7 +65,7 @@ async function main() {
     const rootRes = await fetch(`${BASE_URL}/`);
     assert.equal(rootRes.status, 200, 'GET / should return 200');
     const html = await rootRes.text();
-    assert.ok(html.includes('ejercicio.ddavalos.me'), 'SPA HTML should include title');
+    assert.ok(html.includes('Ejercicios'), 'SPA HTML should include title');
     console.log('✓ Frontend SPA served at /');
 
     // 2. Verify unauthenticated /api/exercises returns 401
