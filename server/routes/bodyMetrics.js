@@ -117,16 +117,16 @@ function upsertMetricByDate(metric) {
       WHERE id = ?
     `).run(
       metric.weight_lb,
-      metric.body_fat_pct,
-      metric.muscle_mass_lb,
-      metric.lean_mass_lb,
-      metric.fat_mass_lb,
-      metric.water_pct,
-      metric.visceral_fat,
-      metric.bmi,
-      metric.bmr,
-      metric.bone_mass_lb,
-      metric.notes,
+      metric.body_fat_pct ?? null,
+      metric.muscle_mass_lb ?? null,
+      metric.lean_mass_lb ?? null,
+      metric.fat_mass_lb ?? null,
+      metric.water_pct ?? null,
+      metric.visceral_fat ?? null,
+      metric.bmi ?? null,
+      metric.bmr ?? null,
+      metric.bone_mass_lb ?? null,
+      metric.notes ?? null,
       existing.id
     );
     return db.prepare('SELECT * FROM body_metrics WHERE id = ?').get(existing.id);

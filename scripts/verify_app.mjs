@@ -181,7 +181,21 @@ async function main() {
     const whData = await whRes.json();
     assert.equal(whData.metric.body_fat_pct, 15.8, 'Decimal body_fat 0.158 should normalize to 15.8%');
     assert.ok(whData.metric.lean_mass_lb > 130, 'Should compute lean_mass_lb');
-    console.log('✓ Apple Health / Shortcuts webhook OK (0.158 -> 15.8%)');
+
+    // Second webhook on same date must update cleanly without 500
+    const whRes2 = await fetch(`${BASE_URL}/api/body/webhook`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': apiToken },
+      body: JSON.stringify({
+        date: '2026-12-13',
+        weight_kg: 65.0,
+        body_fat: 0.166
+      })
+    });
+    assert.equal(whRes2.status, 201, 'Same-day webhook update should return 201');
+    const whData2 = await whRes2.json();
+    assert.equal(whData2.metric.body_fat_pct, 16.6, 'Updated body_fat should be 16.6%');
+    console.log('✓ Apple Health / Shortcuts webhook insert & same-day update OK');
 
     // 9. Stats endpoints
     const ovRes = await fetch(`${BASE_URL}/api/stats/overview`, { headers: { Cookie: cookieHeader } });
