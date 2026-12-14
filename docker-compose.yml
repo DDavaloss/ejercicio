@@ -1,0 +1,17 @@
+services:
+  ejercicio:
+    build: .
+    container_name: ejercicio-ddavalos
+    restart: unless-stopped
+    ports:
+      - "3020:3020"
+    env_file:
+      - .env
+    environment:
+      - PORT=3020
+      - HOST=0.0.0.0
+      - NODE_ENV=production
+      - COOKIE_SECURE=true
+      - DB_PATH=/app/data/ejercicio.db
+    volumes:
+      - ./data:/app/data

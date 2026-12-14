@@ -1,0 +1,210 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+
+const TEST_PORT = '3020';
+const TEST_DB = path.resolve(process.cwd(), './data/verify_test.db');
+const BASE_URL = `http://127.0.0.1:${TEST_PORT}`;
+
+function cleanTestDb() {
+  for (const suffix of ['', '-wal', '-shm']) {
+    const p = `${TEST_DB}${suffix}`;
+    if (fs.existsSync(p)) {
+      try {
+        fs.unlinkSync(p);
+      } catch {
+        // Ignore cleanup lock
+      }
+    }
+  }
+}
+
+async function waitForHealth(timeoutMs = 10000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const res = await fetch(`${BASE_URL}/api/health`);
+      if (res.ok) return await res.json();
+    } catch {
+      // retry
+    }
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error('Server did not respond to /api/health in time');
+}
+
+async function main() {
+  cleanTestDb();
+
+  const child = spawn(process.execPath, ['server/index.js'], {
+    env: {
+      ...process.env,
+      PORT: TEST_PORT,
+      HOST: '127.0.0.1',
+      NODE_ENV: 'test',
+      COOKIE_SECURE: 'false',
+      DB_PATH: TEST_DB,
+      ADMIN_USER: 'ddavalos',
+      ADMIN_PASS: 'ejercicio2026'
+    },
+    stdio: ['ignore', 'pipe', 'pipe']
+  });
+
+  let stderrBuf = '';
+  child.stderr.on('data', (d) => {
+    stderrBuf += d.toString();
+  });
+
+  try {
+    const health = await waitForHealth();
+    assert.equal(health.ok, true, '/api/health must return ok: true');
+    console.log('✓ /api/health OK');
+
+    // 1. Verify SPA HTML served at /
+    const rootRes = await fetch(`${BASE_URL}/`);
+    assert.equal(rootRes.status, 200, 'GET / should return 200');
+    const html = await rootRes.text();
+    assert.ok(html.includes('ejercicio.ddavalos.me'), 'SPA HTML should include title');
+    console.log('✓ Frontend SPA served at /');
+
+    // 2. Verify unauthenticated /api/exercises returns 401
+    const unauthRes = await fetch(`${BASE_URL}/api/exercises`);
+    assert.equal(unauthRes.status, 401, 'Unauthenticated GET /api/exercises must return 401');
+    console.log('✓ Auth guard returns 401');
+
+    // 3. Login
+    const loginRes = await fetch(`${BASE_URL}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'ddavalos', password: 'ejercicio2026' })
+    });
+    assert.equal(loginRes.status, 200, 'Login should succeed');
+    const setCookie = loginRes.headers.get('set-cookie');
+    assert.ok(setCookie, 'Login should set session cookie');
+    const cookieHeader = setCookie.split(';')[0];
+
+    const meRes = await fetch(`${BASE_URL}/api/auth/me`, {
+      headers: { Cookie: cookieHeader }
+    });
+    const meData = await meRes.json();
+    const apiToken = meData.user.api_token;
+    assert.ok(apiToken && apiToken.length >= 32, 'User should have api_token');
+    console.log('✓ Login & /api/auth/me OK');
+
+    // 4. Verify seeded exercises & routines
+    const exRes = await fetch(`${BASE_URL}/api/exercises`, {
+      headers: { Cookie: cookieHeader }
+    });
+    const { exercises } = await exRes.json();
+    assert.ok(exercises.length >= 30, `Expected >= 30 exercises, got ${exercises.length}`);
+    const tracks = new Set(exercises.map((e) => e.progression_track).filter(Boolean));
+    assert.equal(tracks.size, 4, 'Expected 4 calisthenics progression tracks');
+    console.log(`✓ Seeded ${exercises.length} exercises & ${tracks.size} calisthenics tracks`);
+
+    const rtRes = await fetch(`${BASE_URL}/api/routines`, {
+      headers: { Cookie: cookieHeader }
+    });
+    const { routines } = await rtRes.json();
+    assert.ok(routines.length >= 6, `Expected >= 6 routines, got ${routines.length}`);
+    const hasPpl = routines.some((r) => r.plan_group === 'plan_principal_6d');
+    const hasFullBody = routines.some((r) => r.plan_group === 'plan_fullbody_calistenia');
+    assert.ok(hasPpl && hasFullBody, 'Both PPL 6d and Full Body Calisthenics must exist');
+    console.log(`✓ Seeded ${routines.length} routines (PPL×2 + Full Body Calistenia + Action Black)`);
+
+    // 5. Log workout with strength sets + cardio distance and verify PR detection
+    const benchEx = exercises.find((e) => e.slug === 'pf-incline-db-press');
+    assert.ok(benchEx, 'Incline DB press should exist');
+    const today = new Date().toISOString().slice(0, 10);
+    const wRes = await fetch(`${BASE_URL}/api/workouts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      body: JSON.stringify({
+        title: 'Día 1 Empuje PF',
+        workout_type: 'gym',
+        location: 'Planet Fitness',
+        date: today,
+        duration_minutes: 55,
+        distance_mi: 1.5,
+        calories: 380,
+        sets: [
+          { exercise_id: benchEx.id, set_number: 1, weight_lb: 45, reps: 10, is_warmup: false },
+          { exercise_id: benchEx.id, set_number: 2, weight_lb: 50, reps: 10, is_warmup: false }
+        ]
+      })
+    });
+    assert.equal(wRes.status, 201, 'Workout POST should return 201');
+    const wData = await wRes.json();
+    assert.ok(wData.newPrs.length > 0, 'Should detect PR on first workout');
+    assert.equal(wData.workout.distance_mi, 1.5);
+    console.log('✓ Workout logged + automatic PR detection OK');
+
+    // 6. Test Calisthenics progression auto-unlock
+    const pushLvl1 = exercises.find((e) => e.progression_track === 'push' && e.progression_level === 1);
+    const pushLvl2 = exercises.find((e) => e.progression_track === 'push' && e.progression_level === 2);
+    const progRes = await fetch(`${BASE_URL}/api/exercises/${pushLvl1.id}/progress`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      body: JSON.stringify({ status: 'mastered', best_record: '3x15' })
+    });
+    const progData = await progRes.json();
+    assert.equal(progData.unlockedNext.id, pushLvl2.id, 'Mastering level 1 should unlock level 2');
+    console.log('✓ Calisthenics level mastery & auto-unlock OK');
+
+    // 7. Test VeSync / Etekcity Fit 8S CSV import
+    const sampleCsv = [
+      'Time,Weight,Body Fat,Fat-Free Body Weight,Muscle Mass,Body Water,Visceral Fat,BMI,BMR,Bone Mass',
+      '2026-12-01 07:30:00,"168.0 lb","17.0%","139.4 lb","132.0 lb","57.8%",6,24.2,1740,"6.8 lb"',
+      '2026-12-10 07:25:00,"165.4 lb","16.6%","137.9 lb","130.2 lb","58.4%",6,23.8,1725,"6.8 lb"'
+    ].join('\n');
+    const csvRes = await fetch(`${BASE_URL}/api/body/import-csv`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      body: JSON.stringify({ csv: sampleCsv, defaultUnit: 'lb' })
+    });
+    const csvData = await csvRes.json();
+    assert.equal(csvData.imported, 2, 'Should import 2 VeSync CSV rows');
+    console.log('✓ VeSync Etekcity Fit 8S CSV import OK');
+
+    // 8. Test iPhone Shortcuts / Apple Health webhook with x-api-key & decimal BF
+    const whRes = await fetch(`${BASE_URL}/api/body/webhook`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': apiToken },
+      body: JSON.stringify({
+        date: '2026-12-13',
+        weight_lb: 164.2,
+        body_fat: 0.158
+      })
+    });
+    assert.equal(whRes.status, 201, 'Webhook should return 201');
+    const whData = await whRes.json();
+    assert.equal(whData.metric.body_fat_pct, 15.8, 'Decimal body_fat 0.158 should normalize to 15.8%');
+    assert.ok(whData.metric.lean_mass_lb > 130, 'Should compute lean_mass_lb');
+    console.log('✓ Apple Health / Shortcuts webhook OK (0.158 -> 15.8%)');
+
+    // 9. Stats endpoints
+    const ovRes = await fetch(`${BASE_URL}/api/stats/overview`, { headers: { Cookie: cookieHeader } });
+    assert.equal(ovRes.status, 200);
+    const calRes = await fetch(`${BASE_URL}/api/stats/calendar`, { headers: { Cookie: cookieHeader } });
+    assert.equal(calRes.status, 200);
+    const prgRes = await fetch(`${BASE_URL}/api/stats/progress?exercise_id=${benchEx.id}`, {
+      headers: { Cookie: cookieHeader }
+    });
+    assert.equal(prgRes.status, 200);
+    console.log('✓ Stats overview, calendar & progress endpoints OK');
+
+    console.log('\nALL VERIFICATION CHECKS PASSED!');
+  } finally {
+    child.kill();
+    await new Promise((r) => setTimeout(r, 300));
+    cleanTestDb();
+    if (stderrBuf.trim()) {
+      console.error('Server stderr:', stderrBuf);
+    }
+  }
+}
+
+main().catch((err) => {
+  console.error('Verification failed:', err);
+  process.exit(1);
+});
