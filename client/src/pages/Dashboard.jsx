@@ -16,8 +16,11 @@ import { lbToKg } from '../utils/units.js';
 
 function formatDashboardScale(lbVal, unit) {
   if (lbVal === null || lbVal === undefined || Number.isNaN(Number(lbVal))) return '—';
-  const num = Number(lbVal);
-  return unit === 'lb' ? `${num.toFixed(1)} lb` : `${lbToKg(num).toFixed(1)} kg`;
+  const numLb = Number(lbVal);
+  const numKg = lbToKg(numLb);
+  return unit === 'lb'
+    ? `${numLb.toFixed(1)} lb (${numKg.toFixed(1)} kg)`
+    : `${numKg.toFixed(1)} kg (${numLb.toFixed(1)} lb)`;
 }
 
 export default function Dashboard({ onStartRoutine, onNavigate }) {

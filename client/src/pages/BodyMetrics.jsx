@@ -21,7 +21,7 @@ import {
   Watch
 } from 'lucide-react';
 import { apiFetch } from '../api/client.js';
-import { lbToKg } from '../utils/units.js';
+import { lbToKg, kgToLb } from '../utils/units.js';
 
 const SCALE_UNIT_KEY = 'ej_scale_unit';
 
@@ -44,10 +44,25 @@ function toScaleValue(lbVal, unit) {
   return unit === 'kg' ? Math.round(lbToKg(num) * 100) / 100 : Math.round(num * 100) / 100;
 }
 
-function formatScaleWeight(lbVal, unit, decimals = 1) {
-  const converted = toScaleValue(lbVal, unit);
-  if (converted === null) return '—';
-  return `${converted.toFixed(decimals)} ${unit}`;
+function formatScaleDual(lbVal, unit, decimals = 1) {
+  if (lbVal === null || lbVal === undefined || Number.isNaN(Number(lbVal))) return null;
+  const numLb = Number(lbVal);
+  const numKg = lbToKg(numLb);
+  if (unit === 'kg') {
+    return { primary: `${numKg.toFixed(decimals)} kg`, secondary: `(${numLb.toFixed(decimals)} lb)` };
+  }
+  return { primary: `${numLb.toFixed(decimals)} lb`, secondary: `(${numKg.toFixed(decimals)} kg)` };
+}
+
+function ScaleWeight({ lb, unit, decimals = 1, secondaryClassName = 'text-xs font-medium text-slate-400' }) {
+  const formatted = formatScaleDual(lb, unit, decimals);
+  if (!formatted) return <span>—</span>;
+  return (
+    <span className="inline-flex items-baseline gap-1.5 flex-wrap font-mono tabular-nums">
+      <span>{formatted.primary}</span>
+      <span className={secondaryClassName}>{formatted.secondary}</span>
+    </span>
+  );
 }
 
 function BodyTooltip({ active, payload, label, scaleUnit }) {
@@ -55,19 +70,24 @@ function BodyTooltip({ active, payload, label, scaleUnit }) {
   return (
     <div className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs shadow-xl space-y-1">
       <div className="font-mono text-slate-400">{label}</div>
-      {payload.map((item) => (
-        <div key={item.dataKey} className="font-mono flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full" style={{ background: item.color }} />
-          <span className="text-slate-300">{item.name}:</span>
-          {item.dataKey === 'body_fat_pct' ? (
-            <span className="font-bold text-amber-300">{Number(item.value).toFixed(1)}%</span>
-          ) : (
-            <span className="font-bold text-white">
-              {Number(item.value).toFixed(1)} {scaleUnit}
-            </span>
-          )}
-        </div>
-      ))}
+      {payload.map((item) => {
+        const val = Number(item.value);
+        const otherVal = scaleUnit === 'kg' ? kgToLb(val) : lbToKg(val);
+        const otherUnit = scaleUnit === 'kg' ? 'lb' : 'kg';
+        return (
+          <div key={item.dataKey} className="font-mono flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full" style={{ background: item.color }} />
+            <span className="text-slate-300">{item.name}:</span>
+            {item.dataKey === 'body_fat_pct' ? (
+              <span className="font-bold text-amber-300">{val.toFixed(1)}%</span>
+            ) : (
+              <span className="font-bold text-white">
+                {val.toFixed(1)} {scaleUnit} ({otherVal.toFixed(1)} {otherUnit})
+              </span>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -273,26 +293,26 @@ export default function BodyMetrics({ user }) {
 
         <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-4">
           <div className="text-xs text-slate-400">Peso Corporal</div>
-          <div className="text-2xl font-black font-mono text-slate-100 mt-1">
-            {formatScaleWeight(latest?.weight_lb, scaleUnit)}
+          <div className="text-xl sm:text-2xl font-black text-slate-100 mt-1">
+            <ScaleWeight lb={latest?.weight_lb} unit={scaleUnit} />
           </div>
           <div className="text-[11px] text-slate-500 mt-0.5">{latest?.date || 'Sin registros'}</div>
         </div>
 
         <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-4">
           <div className="text-xs text-slate-400">Peso sin Grasa (Magro)</div>
-          <div className="text-2xl font-black font-mono text-emerald-400 mt-1">
-            {formatScaleWeight(latest?.lean_mass_lb, scaleUnit)}
+          <div className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">
+            <ScaleWeight lb={latest?.lean_mass_lb} unit={scaleUnit} />
           </div>
           <div className="text-[11px] text-slate-500 mt-0.5">Masa magra total</div>
         </div>
 
         <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-4">
           <div className="text-xs text-slate-400">Masa Muscular</div>
-          <div className="text-2xl font-black font-mono text-sky-400 mt-1">
-            {formatScaleWeight(latest?.muscle_mass_lb, scaleUnit)}
+          <div className="text-xl sm:text-2xl font-black text-sky-400 mt-1">
+            <ScaleWeight lb={latest?.muscle_mass_lb} unit={scaleUnit} />
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">Músculo esquelético</div>
+          <div className="text-[11px] text-slate-500 mt-0.5">Músculo total</div>
         </div>
       </div>
 
@@ -322,8 +342,8 @@ export default function BodyMetrics({ user }) {
         </div>
         <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3">
           <div className="text-[11px] text-slate-400">Masa Ósea</div>
-          <div className="text-base font-bold font-mono text-slate-100 mt-0.5">
-            {formatScaleWeight(latest?.bone_mass_lb, scaleUnit)}
+          <div className="text-sm font-bold text-slate-100 mt-0.5">
+            <ScaleWeight lb={latest?.bone_mass_lb} unit={scaleUnit} secondaryClassName="text-[10px] font-normal text-slate-400" />
           </div>
         </div>
         <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3">
@@ -771,25 +791,25 @@ export default function BodyMetrics({ user }) {
                 {[...data.metrics].reverse().map((m) => (
                   <tr key={m.id}>
                     <td className="py-2 pr-3 font-mono text-slate-300 whitespace-nowrap">{m.date}</td>
-                    <td className="py-2 pr-3 font-mono font-semibold text-slate-100 whitespace-nowrap">
-                      {formatScaleWeight(m.weight_lb, scaleUnit)}
+                    <td className="py-2 pr-3 font-semibold text-slate-100 whitespace-nowrap">
+                      <ScaleWeight lb={m.weight_lb} unit={scaleUnit} secondaryClassName="text-[10px] font-normal text-slate-400" />
                     </td>
                     <td className="py-2 pr-3 font-mono text-amber-300">
                       {m.body_fat_pct !== null ? `${m.body_fat_pct}%` : '—'}
                     </td>
-                    <td className="py-2 pr-3 font-mono text-emerald-400 whitespace-nowrap">
-                      {formatScaleWeight(m.lean_mass_lb, scaleUnit)}
+                    <td className="py-2 pr-3 text-emerald-400 whitespace-nowrap">
+                      <ScaleWeight lb={m.lean_mass_lb} unit={scaleUnit} secondaryClassName="text-[10px] font-normal text-slate-400" />
                     </td>
-                    <td className="py-2 pr-3 font-mono text-sky-400 whitespace-nowrap">
-                      {formatScaleWeight(m.muscle_mass_lb, scaleUnit)}
+                    <td className="py-2 pr-3 text-sky-400 whitespace-nowrap">
+                      <ScaleWeight lb={m.muscle_mass_lb} unit={scaleUnit} secondaryClassName="text-[10px] font-normal text-slate-400" />
                     </td>
                     <td className="py-2 pr-3 font-mono text-slate-300">
                       {m.skeletal_muscle_pct !== null && m.skeletal_muscle_pct !== undefined
                         ? `${m.skeletal_muscle_pct}%`
                         : '—'}
                     </td>
-                    <td className="py-2 pr-3 font-mono text-slate-300 whitespace-nowrap">
-                      {formatScaleWeight(m.bone_mass_lb, scaleUnit)}
+                    <td className="py-2 pr-3 text-slate-300 whitespace-nowrap">
+                      <ScaleWeight lb={m.bone_mass_lb} unit={scaleUnit} secondaryClassName="text-[10px] font-normal text-slate-400" />
                     </td>
                     <td className="py-2 pr-3 font-mono text-slate-300">
                       {m.bmi !== null && m.bmi !== undefined ? m.bmi : '—'}

@@ -75,6 +75,34 @@ export default function CalisthenicsPath() {
         </div>
       </div>
 
+      {/* Planet Fitness Stations Guide */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div className="bg-slate-900/65 border border-slate-800 rounded-xl p-3">
+          <div className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Matrix Connexus (Amarilla)</div>
+          <div className="text-xs text-slate-400 mt-1">
+            Barras multiagarre libres (Dead Hang, Scapular, Dominadas), TRX (Remo, Pistol asistida) y bandas.
+          </div>
+        </div>
+        <div className="bg-slate-900/65 border border-slate-800 rounded-xl p-3">
+          <div className="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Torre Libre (Captain&apos;s Chair)</div>
+          <div className="text-xs text-slate-400 mt-1">
+            Fondos libres, elevaciones de rodillas/piernas colgado y paralelas para Tuck L-Sit / L-Sit.
+          </div>
+        </div>
+        <div className="bg-slate-900/65 border border-slate-800 rounded-xl p-3">
+          <div className="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">Máquina Asistida PF</div>
+          <div className="text-xs text-slate-400 mt-1">
+            Contrapeso regulable para Dominadas y Fondos hasta reducir asistencia a cero.
+          </div>
+        </div>
+        <div className="bg-slate-900/65 border border-slate-800 rounded-xl p-3">
+          <div className="text-[11px] font-bold text-slate-200 uppercase tracking-wider">Smith + Bancos + Tapetes</div>
+          <div className="text-xs text-slate-400 mt-1">
+            Altura exacta en barra Smith para Flexiones inclinadas y Remo invertido; bancos para Búlgara.
+          </div>
+        </div>
+      </div>
+
       {/* Track Tabs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
         {TRACKS.map((t) => {
@@ -178,7 +206,10 @@ export default function CalisthenicsPath() {
 
                     <div>
                       <h3 className="text-lg font-bold text-slate-100">{ex.name}</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Equipo: {ex.equipment || 'Peso corporal'}</p>
+                      <div className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-lg">
+                        <span>Estación PF:</span>
+                        <span>{ex.equipment || 'Peso corporal'}</span>
+                      </div>
                     </div>
 
                     <p className="text-sm text-slate-300 leading-relaxed">{ex.instructions}</p>
