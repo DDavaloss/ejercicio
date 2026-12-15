@@ -114,6 +114,10 @@ CREATE TABLE IF NOT EXISTS body_metrics (
   bmi REAL,
   bmr REAL,
   bone_mass_lb REAL,
+  subcutaneous_fat_pct REAL,
+  protein_pct REAL,
+  skeletal_muscle_pct REAL,
+  metabolic_age REAL,
   source TEXT DEFAULT 'manual',
   notes TEXT,
   created_at TEXT DEFAULT CURRENT_TIMESTAMP

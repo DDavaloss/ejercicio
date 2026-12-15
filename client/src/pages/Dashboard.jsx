@@ -12,6 +12,13 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../api/client.js';
 import { DualWeight } from '../components/DualUnit.jsx';
+import { lbToKg } from '../utils/units.js';
+
+function formatDashboardScale(lbVal, unit) {
+  if (lbVal === null || lbVal === undefined || Number.isNaN(Number(lbVal))) return '—';
+  const num = Number(lbVal);
+  return unit === 'lb' ? `${num.toFixed(1)} lb` : `${lbToKg(num).toFixed(1)} kg`;
+}
 
 export default function Dashboard({ onStartRoutine, onNavigate }) {
   const [overview, setOverview] = useState(null);
@@ -108,14 +115,28 @@ export default function Dashboard({ onStartRoutine, onNavigate }) {
           </div>
 
           <div className="flex flex-wrap gap-4 text-sm">
-            <div className="bg-slate-950/70 border border-slate-800 rounded-xl px-3.5 py-2">
-              <div className="text-[11px] text-slate-400">Peso Actual</div>
-              <DualWeight lb={latestBody?.weight_lb} />
-            </div>
-            <div className="bg-slate-950/70 border border-slate-800 rounded-xl px-3.5 py-2">
-              <div className="text-[11px] text-slate-400">Masa Magra</div>
-              <DualWeight lb={latestBody?.lean_mass_lb} />
-            </div>
+            {(() => {
+              const scaleUnit =
+                typeof window !== 'undefined' && window.localStorage.getItem('ej_scale_unit') === 'lb'
+                  ? 'lb'
+                  : 'kg';
+              return (
+                <>
+                  <div className="bg-slate-950/70 border border-slate-800 rounded-xl px-3.5 py-2">
+                    <div className="text-[11px] text-slate-400">Peso Actual</div>
+                    <div className="font-mono font-bold text-slate-100">
+                      {formatDashboardScale(latestBody?.weight_lb, scaleUnit)}
+                    </div>
+                  </div>
+                  <div className="bg-slate-950/70 border border-slate-800 rounded-xl px-3.5 py-2">
+                    <div className="text-[11px] text-slate-400">Masa Magra</div>
+                    <div className="font-mono font-bold text-emerald-400">
+                      {formatDashboardScale(latestBody?.lean_mass_lb, scaleUnit)}
+                    </div>
+                  </div>
+                </>
+              );
+            })()}
           </div>
         </div>
 

@@ -10,6 +10,13 @@ function round2(n) {
   return n === null || n === undefined || Number.isNaN(n) ? null : Math.round(n * 100) / 100;
 }
 
+function normalizePct(val) {
+  if (val === null || val === undefined || val === '') return null;
+  const n = Number(val);
+  if (!Number.isFinite(n)) return null;
+  return round2(n > 0 && n < 1 ? n * 100 : n);
+}
+
 function parseNumeric(val) {
   if (val === null || val === undefined || val === '') return { value: null, unit: null };
   const raw = String(val).trim();
@@ -113,6 +120,10 @@ function upsertMetricByDate(metric) {
         bmi = COALESCE(?, bmi),
         bmr = COALESCE(?, bmr),
         bone_mass_lb = COALESCE(?, bone_mass_lb),
+        subcutaneous_fat_pct = COALESCE(?, subcutaneous_fat_pct),
+        protein_pct = COALESCE(?, protein_pct),
+        skeletal_muscle_pct = COALESCE(?, skeletal_muscle_pct),
+        metabolic_age = COALESCE(?, metabolic_age),
         notes = COALESCE(?, notes)
       WHERE id = ?
     `).run(
@@ -126,6 +137,10 @@ function upsertMetricByDate(metric) {
       metric.bmi ?? null,
       metric.bmr ?? null,
       metric.bone_mass_lb ?? null,
+      metric.subcutaneous_fat_pct ?? null,
+      metric.protein_pct ?? null,
+      metric.skeletal_muscle_pct ?? null,
+      metric.metabolic_age ?? null,
       metric.notes ?? null,
       existing.id
     );
@@ -136,8 +151,9 @@ function upsertMetricByDate(metric) {
     .prepare(`
       INSERT INTO body_metrics (
         date, weight_lb, body_fat_pct, muscle_mass_lb, lean_mass_lb, fat_mass_lb,
-        water_pct, visceral_fat, bmi, bmr, bone_mass_lb, source, notes
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        water_pct, visceral_fat, bmi, bmr, bone_mass_lb, subcutaneous_fat_pct, protein_pct,
+        skeletal_muscle_pct, metabolic_age, source, notes
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `)
     .run(
       metric.date,
@@ -151,6 +167,10 @@ function upsertMetricByDate(metric) {
       metric.bmi ?? null,
       metric.bmr ?? null,
       metric.bone_mass_lb ?? null,
+      metric.subcutaneous_fat_pct ?? null,
+      metric.protein_pct ?? null,
+      metric.skeletal_muscle_pct ?? null,
+      metric.metabolic_age ?? null,
       metric.source || 'manual',
       metric.notes ?? null
     );
@@ -210,11 +230,23 @@ router.post('/', requireAuth, (req, res) => {
     muscleLb = weightLb * (Number(b.muscle_mass_pct) / 100);
   }
 
+  let leanLb =
+    b.lean_mass_lb !== undefined && b.lean_mass_lb !== '' ? Number(b.lean_mass_lb) : null;
+  if (leanLb === null && b.lean_mass_kg !== undefined && b.lean_mass_kg !== '') {
+    leanLb = Number(b.lean_mass_kg) * KG_TO_LB;
+  }
+
+  let boneLb =
+    b.bone_mass_lb !== undefined && b.bone_mass_lb !== '' ? Number(b.bone_mass_lb) : null;
+  if (boneLb === null && b.bone_mass_kg !== undefined && b.bone_mass_kg !== '') {
+    boneLb = Number(b.bone_mass_kg) * KG_TO_LB;
+  }
+
   const derived = computeDerived({
     weight_lb: weightLb,
     body_fat_pct: b.body_fat_pct !== '' ? b.body_fat_pct : null,
     muscle_mass_lb: muscleLb,
-    lean_mass_lb: b.lean_mass_lb !== undefined && b.lean_mass_lb !== '' ? Number(b.lean_mass_lb) : null
+    lean_mass_lb: leanLb
   });
 
   const saved = upsertMetricByDate({
@@ -224,7 +256,23 @@ router.post('/', requireAuth, (req, res) => {
     visceral_fat: b.visceral_fat !== undefined && b.visceral_fat !== '' ? Number(b.visceral_fat) : null,
     bmi: b.bmi !== undefined && b.bmi !== '' ? Number(b.bmi) : null,
     bmr: b.bmr !== undefined && b.bmr !== '' ? Number(b.bmr) : null,
-    bone_mass_lb: b.bone_mass_lb !== undefined && b.bone_mass_lb !== '' ? Number(b.bone_mass_lb) : null,
+    bone_mass_lb: round2(boneLb),
+    subcutaneous_fat_pct:
+      b.subcutaneous_fat_pct !== undefined && b.subcutaneous_fat_pct !== ''
+        ? normalizePct(b.subcutaneous_fat_pct)
+        : null,
+    protein_pct:
+      b.protein_pct !== undefined && b.protein_pct !== ''
+        ? normalizePct(b.protein_pct)
+        : null,
+    skeletal_muscle_pct:
+      b.skeletal_muscle_pct !== undefined && b.skeletal_muscle_pct !== ''
+        ? normalizePct(b.skeletal_muscle_pct)
+        : null,
+    metabolic_age:
+      b.metabolic_age !== undefined && b.metabolic_age !== ''
+        ? round2(Number(b.metabolic_age))
+        : null,
     source: 'manual',
     notes: b.notes ? String(b.notes).trim() : null
   });
@@ -263,7 +311,7 @@ router.delete('/:id', requireAuth, (req, res) => {
 });
 
 router.post('/import-csv', requireAuth, (req, res) => {
-  const { csv, defaultUnit = 'lb' } = req.body || {};
+  const { csv, defaultUnit = 'kg' } = req.body || {};
   if (!csv || typeof csv !== 'string') {
     return res.status(400).json({ error: 'Contenido CSV requerido' });
   }
@@ -283,13 +331,17 @@ router.post('/import-csv', requireAuth, (req, res) => {
   const colDate = findCol(['time', 'date', 'fecha', 'hora']);
   const colWeight = findCol(['weight', 'peso']);
   const colBf = findCol(['body fat', 'grasa corporal', 'fat rate', 'bf%']);
-  const colMuscle = findCol(['muscle mass', 'masa muscular', 'skeletal muscle']);
+  const colMuscle = findCol(['muscle mass', 'masa muscular']);
+  const colSkeletal = findCol(['skeletal muscle', 'músculo esquelético', 'musculo esqueletico', 'músculos esqueléticos', 'musculos esqueleticos']);
   const colLean = findCol(['fat-free', 'fat free', 'lean', 'masa magra', 'sin grasa']);
   const colWater = findCol(['water', 'agua']);
   const colVisceral = findCol(['visceral']);
   const colBmi = findCol(['bmi', 'imc']);
   const colBmr = findCol(['bmr', 'tmb', 'basal']);
   const colBone = findCol(['bone', 'ósea', 'osea']);
+  const colSubcutaneous = findCol(['subcutaneous', 'subcutánea', 'subcutanea']);
+  const colProtein = findCol(['protein', 'proteína', 'proteina']);
+  const colMetabolicAge = findCol(['metabolic age', 'edad metabólica', 'edad metabolica']);
 
   if (colWeight === -1) {
     return res.status(400).json({
@@ -368,6 +420,14 @@ router.post('/import-csv', requireAuth, (req, res) => {
       bmi: colBmi !== -1 ? round2(parseNumeric(cols[colBmi]).value) : null,
       bmr: colBmr !== -1 ? round2(parseNumeric(cols[colBmr]).value) : null,
       bone_mass_lb: round2(boneLb),
+      subcutaneous_fat_pct:
+        colSubcutaneous !== -1 ? normalizePct(parseNumeric(cols[colSubcutaneous]).value) : null,
+      protein_pct:
+        colProtein !== -1 ? normalizePct(parseNumeric(cols[colProtein]).value) : null,
+      skeletal_muscle_pct:
+        colSkeletal !== -1 ? normalizePct(parseNumeric(cols[colSkeletal]).value) : null,
+      metabolic_age:
+        colMetabolicAge !== -1 ? round2(parseNumeric(cols[colMetabolicAge]).value) : null,
       source: 'csv',
       notes: 'Importado desde VeSync / CSV'
     });
@@ -419,8 +479,27 @@ router.post('/webhook', requireAuthOrApiToken, (req, res) => {
   const saved = upsertMetricByDate({
     date: normalizeDate(b.date),
     ...derived,
-    water_pct: b.water_pct !== undefined ? Number(b.water_pct) : null,
-    visceral_fat: b.visceral_fat !== undefined ? Number(b.visceral_fat) : null,
+    water_pct: b.water_pct !== undefined && b.water_pct !== '' ? normalizePct(b.water_pct) : null,
+    visceral_fat: b.visceral_fat !== undefined && b.visceral_fat !== '' ? round2(Number(b.visceral_fat)) : null,
+    bmi: b.bmi !== undefined && b.bmi !== '' ? round2(Number(b.bmi)) : null,
+    bmr: b.bmr !== undefined && b.bmr !== '' ? round2(Number(b.bmr)) : null,
+    subcutaneous_fat_pct:
+      (b.subcutaneous_fat_pct ?? b.subcutaneous_fat) !== undefined &&
+      (b.subcutaneous_fat_pct ?? b.subcutaneous_fat) !== ''
+        ? normalizePct(b.subcutaneous_fat_pct ?? b.subcutaneous_fat)
+        : null,
+    protein_pct:
+      (b.protein_pct ?? b.protein) !== undefined && (b.protein_pct ?? b.protein) !== ''
+        ? normalizePct(b.protein_pct ?? b.protein)
+        : null,
+    skeletal_muscle_pct:
+      b.skeletal_muscle_pct !== undefined && b.skeletal_muscle_pct !== ''
+        ? normalizePct(b.skeletal_muscle_pct)
+        : null,
+    metabolic_age:
+      b.metabolic_age !== undefined && b.metabolic_age !== ''
+        ? round2(Number(b.metabolic_age))
+        : null,
     source: b.source ? String(b.source) : 'webhook',
     notes: b.notes ? String(b.notes) : 'Sincronizado automáticamente'
   });
