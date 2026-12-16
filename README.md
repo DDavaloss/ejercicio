@@ -1,6 +1,6 @@
-# Ejercicios (`ejercicio.ddavalos.me`)
+# Ejercicios (`ejercicio.tudominio.com`)
 
-Aplicación web personal de entrenamiento, progresiones de calistenia, seguimiento de Planet Fitness / Action Black y recomposición corporal, optimizada para correr en **Raspberry Pi (`192.168.0.196`)** en el puerto **`3020`** detrás de **Cloudflare**.
+Aplicación web personal de entrenamiento, progresiones de calistenia, seguimiento de Planet Fitness / Action Black y recomposición corporal, optimizada para correr en **Raspberry Pi (`IP_LOCAL_DE_TU_PI`)** en el puerto **`3020`** detrás de **Cloudflare**.
 
 ---
 
@@ -42,7 +42,7 @@ git push
 
 ---
 
-## 2. Actualizar la App en tu Raspberry Pi (`192.168.0.196`)
+## 2. Actualizar la App en tu Raspberry Pi (`IP_LOCAL_DE_TU_PI`)
 
 Conéctate por SSH a tu Raspberry Pi, entra a la carpeta del proyecto y descarga los cambios:
 
@@ -91,8 +91,8 @@ HOST=0.0.0.0
 NODE_ENV=production
 COOKIE_SECURE=true
 JWT_SECRET=pon-una-clave-larga-y-aleatoria
-ADMIN_USER=ddavalos
-ADMIN_PASS=tu_password_seguro
+ADMIN_USER=TU_USUARIO
+ADMIN_PASS=TU_PASSWORD_SEGURO
 DB_PATH=./data/ejercicio.db
 ```
 
@@ -120,8 +120,8 @@ docker compose up -d --build
 En `/etc/cloudflared/config.yml` (ver `deploy/cloudflared-config.example.yml`) agrega esta regla **antes** de `http_status:404`:
 
 ```yaml
-- hostname: ejercicio.ddavalos.me
-  service: http://192.168.0.196:3020
+- hostname: ejercicio.tudominio.com
+  service: http://IP_LOCAL_DE_TU_PI:3020
 ```
 
 Reinicia el servicio de `cloudflared` y verifica en Cloudflare DNS que exista el registro `CNAME` `ejercicio` apuntando a `<TUNNEL_ID>.cfargotunnel.com` (con proxy activado).

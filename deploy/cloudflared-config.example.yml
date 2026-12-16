@@ -1,20 +1,20 @@
 # Ejemplo de configuración para Cloudflare Tunnel (/etc/cloudflared/config.yml)
-# Agrega la regla de ejercicio.ddavalos.me ANTES de la regla final http_status:404
+# Agrega la regla de tu subdominio ANTES de la regla final http_status:404
 
 tunnel: <TU_TUNNEL_ID>
 credentials-file: /etc/cloudflared/<TU_TUNNEL_ID>.json
 
 ingress:
-  # Tu portafolio / WordPress actual en puerto 8080
-  - hostname: ddavalos.me
-    service: http://192.168.0.196:8080
+  # Otro servicio existente (ej. portafolio / WordPress en puerto 8080)
+  - hostname: tudominio.com
+    service: http://IP_LOCAL_DE_TU_PI:8080
 
-  # Tu app de finanzas actual en puerto 3010
-  - hostname: gastos.ddavalos.me
-    service: http://192.168.0.196:3010
+  # Otra app existente en puerto 3010
+  - hostname: gastos.tudominio.com
+    service: http://IP_LOCAL_DE_TU_PI:3010
 
-  # Nueva app de entrenamiento en puerto 3020
-  - hostname: ejercicio.ddavalos.me
-    service: http://192.168.0.196:3020
+  # App de entrenamiento en puerto 3020
+  - hostname: ejercicio.tudominio.com
+    service: http://IP_LOCAL_DE_TU_PI:3020
 
   - service: http_status:404
