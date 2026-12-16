@@ -11,6 +11,7 @@ import {
 import { apiFetch } from '../api/client.js';
 import GarminViewModal from '../components/GarminViewModal.jsx';
 import ExerciseAnimator from '../components/ExerciseAnimator.jsx';
+import { ANIMATION_OPTIONS } from '../utils/exerciseAnimations.js';
 
 const PLAN_GROUPS = [
   {
@@ -33,13 +34,6 @@ const PLAN_GROUPS = [
     title: 'Mis Rutinas Personalizadas',
     subtitle: 'Rutinas creadas por ti.'
   }
-];
-
-const ANIMATION_KEYS = [
-  'bench_press', 'chest_fly', 'lateral_raise', 'triceps_pushdown',
-  'lat_pulldown', 'cable_row', 'bicep_curl', 'leg_press', 'squat', 'rdl',
-  'pushup', 'incline_pushup', 'dips', 'pullup', 'inverted_row', 'plank',
-  'treadmill', 'stair_climber', 'hiit'
 ];
 
 export default function Routines({ onStartRoutine }) {
@@ -523,9 +517,9 @@ export default function Routines({ onStartRoutine }) {
                 onChange={(e) => setExAnim(e.target.value)}
                 className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100"
               >
-                {ANIMATION_KEYS.map((k) => (
-                  <option key={k} value={k}>
-                    Anim: {k}
+                {ANIMATION_OPTIONS.map((opt) => (
+                  <option key={opt.key} value={opt.key}>
+                    {opt.label}
                   </option>
                 ))}
               </select>

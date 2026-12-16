@@ -66,9 +66,9 @@ function normalizeDate(input) {
   if (dmyMatch) {
     const a = Number(dmyMatch[1]);
     const b = Number(dmyMatch[2]);
-    // Assume DD/MM/YYYY unless month > 12 (MM/DD/YYYY)
-    const day = a > 12 ? b : b > 12 ? a : a;
-    const month = a > 12 ? a : b > 12 ? b : b;
+    // Assume DD/MM/YYYY unless second number > 12 (MM/DD/YYYY)
+    const day = a > 12 ? a : b > 12 ? b : a;
+    const month = a > 12 ? b : b > 12 ? a : b;
     return `${dmyMatch[3]}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
   }
   const parsed = new Date(str);
@@ -328,8 +328,14 @@ router.post('/import-csv', requireAuth, (req, res) => {
   const findCol = (patterns) =>
     headers.findIndex((h) => patterns.some((p) => h.includes(p)));
 
-  const colDate = findCol(['time', 'date', 'fecha', 'hora']);
-  const colWeight = findCol(['weight', 'peso']);
+  const colDate = findCol(['tiempo', 'time', 'date', 'fecha', 'hora']);
+  const colWeight = headers.findIndex(
+    (h) =>
+      (h.includes('weight') || h.includes('peso')) &&
+      !h.includes('sin grasa') &&
+      !h.includes('fat-free') &&
+      !h.includes('fat free')
+  );
   const colBf = findCol(['body fat', 'grasa corporal', 'fat rate', 'bf%']);
   const colMuscle = findCol(['muscle mass', 'masa muscular']);
   const colSkeletal = findCol(['skeletal muscle', 'músculo esquelético', 'musculo esqueletico', 'músculos esqueléticos', 'musculos esqueleticos']);

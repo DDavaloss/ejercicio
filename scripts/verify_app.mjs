@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { SIDE_POSES, FRONT_POSES } from '../client/src/utils/exerciseAnimations.js';
 
 const TEST_PORT = '3020';
 const TEST_DB = path.resolve(process.cwd(), './data/verify_test.db');
@@ -100,7 +101,17 @@ async function main() {
     assert.ok(exercises.length >= 50, `Expected >= 50 exercises, got ${exercises.length}`);
     const tracks = new Set(exercises.map((e) => e.progression_track).filter(Boolean));
     assert.equal(tracks.size, 4, 'Expected 4 calisthenics progression tracks');
-    console.log(`✓ Seeded ${exercises.length} exercises & ${tracks.size} calisthenics tracks`);
+    const animKeys = exercises.map((e) => e.animation_key);
+    assert.equal(
+      new Set(animKeys).size,
+      exercises.length,
+      'Every seeded exercise must have a unique animation_key'
+    );
+    for (const ex of exercises) {
+      assert.ok(SIDE_POSES[ex.animation_key], `Missing SIDE_POSES for ${ex.slug} (${ex.animation_key})`);
+      assert.ok(FRONT_POSES[ex.animation_key], `Missing FRONT_POSES for ${ex.slug} (${ex.animation_key})`);
+    }
+    console.log(`✓ Seeded ${exercises.length} exercises with ${exercises.length} unique Side+Front animations & ${tracks.size} calisthenics tracks`);
 
     const rtRes = await fetch(`${BASE_URL}/api/routines`, {
       headers: { Cookie: cookieHeader }
@@ -173,6 +184,36 @@ async function main() {
     assert.equal(bodyListData.latest.metabolic_age, 27, 'Should store metabolic_age');
     console.log('✓ VeSync Etekcity Fit 8S CSV import (kg + 13 Fit 8S metrics) OK');
 
+    // 7b. Test real Spanish VeSync CSV export with "Tiempo" and quoted DD/MM/YYYY, HH:MM
+    const spanishVeSyncCsv = [
+      'Tiempo,Peso,IMC,Grasa corporal,Peso corporal sin grasa,Grasa subcutánea,Grasa visceral,Agua corporal,Músculos esqueléticos,Masa muscular,La masa ósea,Proteína,BMR,Edad metabólica',
+      '"14/12/2026, 21:43",67.35kg,24.1,16.8%,56.02kg,14.7%,7,60.0%,53.7%,53.17kg,2.80kg,18.9%,1611kcal,29',
+      '"07/01/2026, 23:15",61.35kg,22.0,13.5%,53.06kg,11.9%,5,62.4%,55.8%,50.36kg,2.65kg,19.7%,1536kcal,27'
+    ].join('\n');
+    const esCsvRes = await fetch(`${BASE_URL}/api/body/import-csv`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      body: JSON.stringify({ csv: spanishVeSyncCsv, defaultUnit: 'kg' })
+    });
+    const esCsvData = await esCsvRes.json();
+    assert.equal(esCsvData.imported, 2, 'Should import 2 Spanish VeSync CSV rows');
+    const esBodyRes = await fetch(`${BASE_URL}/api/body`, { headers: { Cookie: cookieHeader } });
+    const esBodyData = await esBodyRes.json();
+    const decRow = esBodyData.metrics.find((m) => m.date === '2026-12-14');
+    const janRow = esBodyData.metrics.find((m) => m.date === '2026-01-07');
+    assert.ok(decRow, 'Should parse "14/12/2026, 21:43" as 2026-12-14');
+    assert.equal(decRow.body_fat_pct, 16.8);
+    assert.equal(decRow.subcutaneous_fat_pct, 14.7);
+    assert.equal(decRow.skeletal_muscle_pct, 53.7);
+    assert.equal(decRow.protein_pct, 18.9);
+    assert.equal(decRow.bmr, 1611);
+    assert.equal(decRow.metabolic_age, 29);
+    assert.ok(janRow, 'Should parse "07/01/2026, 23:15" as 2026-01-07');
+    assert.equal(janRow.body_fat_pct, 13.5);
+    assert.equal(janRow.visceral_fat, 5);
+    assert.ok(!esBodyData.metrics.some((m) => m.date === '2026-14-12'), 'Must not produce invalid month 14');
+    console.log('✓ Spanish VeSync CSV import ("Tiempo" + DD/MM/YYYY) OK');
+
     // 8. Test iPhone Shortcuts / Apple Health webhook with x-api-key & decimal BF
     const whRes = await fetch(`${BASE_URL}/api/body/webhook`, {
       method: 'POST',
@@ -216,6 +257,62 @@ async function main() {
     });
     assert.equal(prgRes.status, 200);
     console.log('✓ Stats overview, calendar & progress endpoints OK');
+
+    // 10. Nutrition plan & nutritionist appointment checklist
+    const nutGetRes = await fetch(`${BASE_URL}/api/nutrition`, { headers: { Cookie: cookieHeader } });
+    assert.equal(nutGetRes.status, 200, 'GET /api/nutrition should return 200');
+    const nutData = await nutGetRes.json();
+    assert.equal(nutData.plan.calories_min, 1850, 'Seeded nutrition calories_min should be 1850');
+    assert.ok(Array.isArray(nutData.plan.meals) && nutData.plan.meals.length >= 4, 'Should seed 4 meals');
+    assert.ok(Array.isArray(nutData.questions) && nutData.questions.length >= 9, 'Should seed 9 nutritionist questions');
+
+    const nutPlanPutRes = await fetch(`${BASE_URL}/api/nutrition/plan`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      body: JSON.stringify({
+        calories_min: 1900,
+        calories_max: 2050,
+        nutritionist_summary: 'Ajuste confirmado tras cita.'
+      })
+    });
+    assert.equal(nutPlanPutRes.status, 200, 'PUT /api/nutrition/plan should return 200');
+    const nutPlanPutData = await nutPlanPutRes.json();
+    assert.equal(nutPlanPutData.plan.calories_min, 1900);
+    assert.equal(nutPlanPutData.plan.calories_max, 2050);
+    assert.equal(nutPlanPutData.plan.nutritionist_summary, 'Ajuste confirmado tras cita.');
+
+    const qPostRes = await fetch(`${BASE_URL}/api/nutrition/questions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      body: JSON.stringify({
+        category: 'Menú actual',
+        question: '¿Puedo cambiar arroz por papa cocida?',
+        context_note: 'Para variar en comida'
+      })
+    });
+    assert.equal(qPostRes.status, 201, 'POST /api/nutrition/questions should return 201');
+    const qPostData = await qPostRes.json();
+    const customQId = qPostData.question.id;
+
+    const qPutRes = await fetch(`${BASE_URL}/api/nutrition/questions/${customQId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      body: JSON.stringify({
+        is_asked: true,
+        answer: 'Sí, ~200 g de papa cocida equivalen a media taza de arroz.'
+      })
+    });
+    assert.equal(qPutRes.status, 200);
+    const qPutData = await qPutRes.json();
+    assert.equal(qPutData.question.is_asked, 1);
+    assert.ok(qPutData.question.answer.includes('200 g'));
+
+    const qDelRes = await fetch(`${BASE_URL}/api/nutrition/questions/${customQId}`, {
+      method: 'DELETE',
+      headers: { Cookie: cookieHeader }
+    });
+    assert.equal(qDelRes.status, 200);
+    console.log('✓ Nutrition plan & nutritionist checklist CRUD OK');
 
     console.log('\nALL VERIFICATION CHECKS PASSED!');
   } finally {

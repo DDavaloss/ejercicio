@@ -14,6 +14,7 @@ import routineRoutes from './routes/routines.js';
 import workoutRoutes from './routes/workouts.js';
 import bodyMetricsRoutes from './routes/bodyMetrics.js';
 import statsRoutes from './routes/stats.js';
+import nutritionRoutes from './routes/nutrition.js';
 
 dotenv.config();
 initDatabase();
@@ -42,6 +43,7 @@ app.use('/api/routines', routineRoutes);
 app.use('/api/workouts', workoutRoutes);
 app.use('/api/body', bodyMetricsRoutes);
 app.use('/api/stats', statsRoutes);
+app.use('/api/nutrition', nutritionRoutes);
 
 const distDir = path.resolve(__dirname, '../client/dist');
 const indexHtml = path.join(distDir, 'index.html');

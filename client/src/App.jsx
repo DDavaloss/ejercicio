@@ -10,6 +10,7 @@ import CalisthenicsPath from './pages/CalisthenicsPath.jsx';
 import Routines from './pages/Routines.jsx';
 import History from './pages/History.jsx';
 import Progress from './pages/Progress.jsx';
+import Nutrition from './pages/Nutrition.jsx';
 import BodyMetrics from './pages/BodyMetrics.jsx';
 
 export default function App() {
@@ -90,6 +91,7 @@ export default function App() {
       {activeTab === 'routines' && <Routines onStartRoutine={handleStartRoutine} />}
       {activeTab === 'history' && <History />}
       {activeTab === 'progress' && <Progress />}
+      {activeTab === 'nutrition' && <Nutrition />}
       {activeTab === 'body' && <BodyMetrics user={user} />}
 
       <UnitCheatSheetModal open={converterOpen} onClose={() => setConverterOpen(false)} />

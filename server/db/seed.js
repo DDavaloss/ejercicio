@@ -149,7 +149,7 @@ const SEED_EXERCISES = [
     environment: 'calisthenics',
     muscle_group: 'Espalda / Bíceps',
     equipment: 'Máquina Asistida PF / Barra Connexus + Banda',
-    animation_key: 'pullup',
+    animation_key: 'assisted_pullup',
     instructions: 'Sube con asistencia (máquina PF o banda en Connexus) hasta pasar la barbilla y baja en 4–5 segundos controlando cada centímetro.',
     tips: 'Combina la Máquina Asistida PF (bajando contrapeso) con negativas lentas en la barra libre de Connexus.',
     is_bodyweight: 0,
@@ -236,7 +236,7 @@ const SEED_EXERCISES = [
     environment: 'calisthenics',
     muscle_group: 'Core / Hombros',
     equipment: "Torre Libre de Fondos (Captain's Chair) / Colchoneta",
-    animation_key: 'lsit',
+    animation_key: 'tuck_lsit',
     instructions: 'Empuja hacia abajo con brazos totalmente bloqueados elevando la cadera, y mantén las rodillas pegadas al pecho en el aire.',
     tips: 'Las barras paralelas de la Torre Libre PF te dan altura perfecta para practicarlo cómodo.',
     is_bodyweight: 1,
@@ -306,7 +306,7 @@ const SEED_EXERCISES = [
     environment: 'calisthenics',
     muscle_group: 'Piernas',
     equipment: 'TRX Matrix Connexus / Poste Smith PF',
-    animation_key: 'pistol_squat',
+    animation_key: 'assisted_pistol',
     instructions: 'Sujétate suavemente de las correas TRX de Connexus (o poste de la Smith), extiende una pierna al frente y baja profundo con la pierna de apoyo.',
     tips: 'El TRX de Matrix Connexus es ideal aquí: usa tus brazos solo para equilibrar.',
     is_bodyweight: 1,
@@ -356,7 +356,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Pecho / Hombros',
     equipment: 'Mancuernas + Banco Inclinado',
-    animation_key: 'bench_press',
+    animation_key: 'incline_db_press',
     instructions: 'Banco a 30–45°. Baja las mancuernas a los lados del pecho superior con codos a 45° y empuja juntándolas suavemente arriba.',
     tips: 'En Planet Fitness las mancuernas llegan hasta 75 lb (34 kg). Registra el peso de cada mancuerna o el total.',
     is_bodyweight: 0,
@@ -412,7 +412,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Pecho / Tríceps',
     equipment: 'Máquina Asistida PF',
-    animation_key: 'dips',
+    animation_key: 'assisted_dip',
     instructions: 'Selecciona el peso de contrapeso (asistencia). Baja hasta 90° en los codos y sube controlado. Conforme mejoras, reduce el peso de asistencia.',
     tips: 'Anota aquí el contrapeso que usaste en lb para ver cómo va bajando semana a semana.',
     is_bodyweight: 0,
@@ -454,7 +454,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Hombros / Espalda',
     equipment: 'Polea Alta con Cuerda',
-    animation_key: 'cable_row',
+    animation_key: 'face_pull',
     instructions: 'Jala la cuerda hacia tu frente separando las manos a los lados de las orejas y rotando externamente los hombros.',
     tips: 'Mantiene tus hombros sanos para calistenia y mejora la postura.',
     is_bodyweight: 0,
@@ -496,7 +496,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Piernas',
     equipment: 'Máquina Smith (PF)',
-    animation_key: 'squat',
+    animation_key: 'smith_squat',
     instructions: 'Coloca los pies ligeramente por delante de la barra, mantén el pecho alto y baja profundo controlado antes de empujar arriba.',
     tips: 'La guía vertical de la Smith te permite concentrarte en cuádriceps y glúteos con seguridad.',
     is_bodyweight: 0,
@@ -524,7 +524,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Piernas',
     equipment: 'Máquina Leg Extension (PF)',
-    animation_key: 'leg_press',
+    animation_key: 'leg_extension',
     instructions: 'Ajusta el rodillo sobre el empeine y el respaldo para alinear la rodilla con el eje. Extiende por completo apretando 1 segundo arriba y baja lento.',
     tips: 'Controla el descenso para evitar tirones en la rodilla.',
     is_bodyweight: 0,
@@ -538,7 +538,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Piernas',
     equipment: 'Máquina Leg Curl (PF)',
-    animation_key: 'leg_press',
+    animation_key: 'seated_leg_curl',
     instructions: 'Ajusta la almohadilla sobre los muslos para fijar la cadera. Flexiona las piernas llevando los talones debajo del asiento y regresa lento.',
     tips: 'Clave para equilibrar la fuerza detrás de la pierna frente al cuádriceps.',
     is_bodyweight: 0,
@@ -582,7 +582,7 @@ const SEED_EXERCISES = [
     environment: 'cardio',
     muscle_group: 'Cardio / Full Body',
     equipment: 'Máquina de Remo',
-    animation_key: 'cable_row',
+    animation_key: 'rowing_machine',
     instructions: 'Secuencia: empuja primero con piernas, inclina levemente el torso atrás y jala el maneral al pecho; regresa en orden inverso.',
     tips: 'Trabaja 85% de la musculatura con cero impacto articular.',
     is_bodyweight: 1,
@@ -612,7 +612,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Pecho / Hombros',
     equipment: 'Máquina Smith (PF)',
-    animation_key: 'bench_press',
+    animation_key: 'incline_smith_press',
     instructions: 'Banco a 30–45° bajo la barra Smith. Retrae escápulas, baja controlado al pecho superior y empuja sin perder tensión.',
     tips: 'Principales: pectoral superior. Secundarios: deltoides anterior y tríceps. Alt: press inclinado con mancuernas.',
     is_bodyweight: 0,
@@ -626,7 +626,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Pecho',
     equipment: 'Mancuernas + Banco Plano',
-    animation_key: 'bench_press',
+    animation_key: 'db_bench_press',
     instructions: 'Acostado en banco plano, pies firmes al piso, codos a ~45° del torso. Baja a la línea media del pecho y empuja arriba.',
     tips: 'Alt: TRX Chest Press en estación Connexus o press plano en Smith.',
     is_bodyweight: 0,
@@ -640,7 +640,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Pecho',
     equipment: 'Torres Multifunción de Poleas (PF)',
-    animation_key: 'chest_fly',
+    animation_key: 'cable_crossover',
     instructions: 'Da un paso adelante para estabilizar, codos ligeramente flexionados y junta las manos al frente apretando el pectoral 1 segundo.',
     tips: 'Alt: aperturas con mancuernas en banco plano.',
     is_bodyweight: 0,
@@ -654,7 +654,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Espalda',
     equipment: 'Máquina Smith (PF)',
-    animation_key: 'cable_row',
+    animation_key: 'bent_over_row',
     instructions: 'Inclina el torso ~45° con espalda neutra y abdomen firme. Jala la barra hacia el ombligo/abdomen bajo juntando escápulas.',
     tips: 'Alt: remo con mancuernas pecho apoyado en banco inclinado.',
     is_bodyweight: 0,
@@ -668,7 +668,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Piernas',
     equipment: 'Máquina Prone Leg Curl (PF)',
-    animation_key: 'leg_press',
+    animation_key: 'prone_leg_curl',
     instructions: 'Alinea las rodillas con el eje de la máquina, mantén la cadera pegada al banco y flexiona llevando talones hacia glúteos.',
     tips: 'Alt: TRX Hamstring Curl en Connexus o peso muerto rumano con mancuernas.',
     is_bodyweight: 0,
@@ -682,7 +682,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Espalda Baja / Glúteo',
     equipment: 'Banco Romano (PF)',
-    animation_key: 'rdl',
+    animation_key: 'back_extension',
     instructions: 'Ajusta el apoyo bajo la cadera. Baja flexionando desde la cadera con espalda neutra y sube apretando glúteos e isquios sin hiperextender la lumbar.',
     tips: 'Alt: peso muerto rumano con mancuernas o hip thrust en Smith.',
     is_bodyweight: 1,
@@ -696,7 +696,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Core',
     equipment: 'Banco Declinado / Plate-Loaded Ab Crunch (PF)',
-    animation_key: 'hollow_hold',
+    animation_key: 'decline_crunch',
     instructions: 'Enfócate en enrollar la columna llevando las costillas hacia la pelvis (flexión espinal), evitando tirar del cuello o solo doblar la cadera.',
     tips: 'Alt: Ab wheel / TRX Rollout controlado.',
     is_bodyweight: 0,
@@ -710,7 +710,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Hombros',
     equipment: 'Máquina Smith / Mancuernas',
-    animation_key: 'lateral_raise',
+    animation_key: 'shoulder_press',
     instructions: 'Banco casi vertical (75–85°), abdomen apretado sin arquear la espalda baja. Empuja sobre la cabeza hasta extender sin encoger trapecios.',
     tips: 'Alt: Pike push-ups o press con banda/kettlebell en Connexus.',
     is_bodyweight: 0,
@@ -724,7 +724,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Tríceps',
     equipment: 'Polea con Cuerda (PF)',
-    animation_key: 'triceps_pushdown',
+    animation_key: 'overhead_triceps',
     instructions: 'De espaldas a la polea, codos apuntando al frente/arriba. Flexiona profundo detrás de la cabeza y extiende por completo.',
     tips: 'Enfatiza la cabeza larga del tríceps. Alt: extensión con banda anclada alta.',
     is_bodyweight: 0,
@@ -738,7 +738,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Cardio / Full Body',
     equipment: 'Estación Matrix Connexus (PF)',
-    animation_key: 'hiit',
+    animation_key: 'battle_rope',
     instructions: '4 rondas de 30 s trabajo intenso por 30 s pausa. Mantén postura atlética y abdomen firme moviendo la cuerda con ritmo continuo.',
     tips: 'Esfuerzo objetivo 7.5–8/10. Alt: burpees modificados, remadora o caminadora inclinada.',
     is_bodyweight: 1,
@@ -752,7 +752,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Espalda',
     equipment: 'Polea Alta con Cuerda/Barra (PF)',
-    animation_key: 'lat_pulldown',
+    animation_key: 'cable_pullover',
     instructions: 'Brazos casi rectos (codos bloqueados suavemente), inclina un poco el torso y lleva la barra/cuerda hacia los muslos apretando dorsales.',
     tips: 'Alt: pull-over con mancuerna en banco plano.',
     is_bodyweight: 0,
@@ -766,7 +766,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Bíceps',
     equipment: 'Banco Inclinado + Mancuernas / Polea',
-    animation_key: 'bicep_curl',
+    animation_key: 'incline_bicep_curl',
     instructions: 'Espalda pegada al banco a 45° dejando colgar los brazos atrás para máximo estiramiento del bíceps. Sube sin adelantar los codos.',
     tips: 'Alt: curl martillo con mancuernas.',
     is_bodyweight: 0,
@@ -780,7 +780,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Core / Oblicuos',
     equipment: 'Bandas Ancladas en Matrix Connexus (PF)',
-    animation_key: 'cable_row',
+    animation_key: 'pallof_press',
     instructions: 'De lado al anclaje, sostén la banda al centro del pecho con tensión lateral y extiende los brazos al frente resistiendo que el torso gire.',
     tips: 'Alt: ab wheel o plancha con desplazamiento.',
     is_bodyweight: 1,
@@ -794,7 +794,7 @@ const SEED_EXERCISES = [
     environment: 'planet_fitness',
     muscle_group: 'Glúteo',
     equipment: 'Máquina Matrix Glute / Smith (PF)',
-    animation_key: 'lunge',
+    animation_key: 'glute_kickback',
     instructions: 'Empuja la plataforma hacia atrás/arriba enfocando la contracción en el glúteo mayor sin arquear la espalda baja.',
     tips: 'Alt: hip thrust en Smith o puente de glúteo a una pierna en colchoneta.',
     is_bodyweight: 0,
@@ -808,7 +808,7 @@ const SEED_EXERCISES = [
     environment: 'calisthenics',
     muscle_group: 'Piernas / Glúteo',
     equipment: 'TRX en Matrix Connexus (PF)',
-    animation_key: 'leg_press',
+    animation_key: 'trx_hamstring_curl',
     instructions: 'Acostado boca arriba con talones en los estribos TRX, eleva la cadera en puente y flexiona rodillas acercando talones a glúteos.',
     tips: 'Alt: curl femoral tumbado/sentado en máquina o RDL ligero con mancuernas.',
     is_bodyweight: 1,
@@ -822,7 +822,7 @@ const SEED_EXERCISES = [
     environment: 'calisthenics',
     muscle_group: 'Core',
     equipment: "Torre Libre Captain's Chair / Barra Connexus",
-    animation_key: 'hanging_raise',
+    animation_key: 'captains_chair_raise',
     instructions: 'Sube rodillas o piernas rectas enrollando la pelvis hacia arriba al final y baja controlado evitando cualquier balanceo.',
     tips: 'Alt: leg raises en colchoneta.',
     is_bodyweight: 1,
@@ -836,7 +836,7 @@ const SEED_EXERCISES = [
     environment: 'cardio',
     muscle_group: 'Cardio / Piernas',
     equipment: 'Cuerda / Caminadora / Bici Estática',
-    animation_key: 'treadmill',
+    animation_key: 'jump_rope',
     instructions: '8–10 intervalos de 25–30 s a ritmo rápido por 35–45 s de recuperación suave (esfuerzo 8–8.5/10). Descanso 2–3 min al final.',
     tips: 'Registra distancia en millas (mi) si usas caminadora o bici.',
     is_bodyweight: 1,
@@ -1041,6 +1041,7 @@ export function seedDatabase(db) {
 
   const getExBySlug = db.prepare('SELECT id, progression_track, progression_level FROM exercises WHERE slug = ?');
   const syncCalStation = db.prepare('UPDATE exercises SET equipment = ?, tips = ? WHERE slug = ?');
+  const syncAnimKey = db.prepare('UPDATE exercises SET animation_key = ? WHERE slug = ?');
 
   for (const ex of SEED_EXERCISES) {
     insertExercise.run(
@@ -1060,6 +1061,8 @@ export function seedDatabase(db) {
       ex.progression_level || null,
       ex.mastery_target || null
     );
+
+    syncAnimKey.run(ex.animation_key, ex.slug);
 
     if (ex.slug.startsWith('cal-')) {
       syncCalStation.run(ex.equipment || null, ex.tips || null, ex.slug);
@@ -1116,5 +1119,154 @@ export function seedDatabase(db) {
         }
       });
     }
+  }
+
+  // 5. Seed nutrition plan & nutritionist appointment checklist idempotently
+  const defaultMeals = [
+    {
+      id: 'desayuno',
+      title: 'Desayuno',
+      protein_target: '35–40 g proteína',
+      current_habit:
+        '2 huevos completos + pan pequeño + 2 quesadillas con frijoles (~22–28 g prot, alta carga de carbs/grasas).',
+      adjustment:
+        '2 huevos completos + 3–4 claras (literal solo lo blanco sin yema, o claras de cartón) + elegir O el pan pequeño O 1–2 quesadillas ligeras con queso panela/Oaxaca light y frijoles cocidos sin manteca.',
+      tip: 'Cada huevo completo aporta ~6 g prot y ~70 kcal; cada clara sola aporta ~3.5–4 g prot y solo ~17 kcal.'
+    },
+    {
+      id: 'comida',
+      title: 'Comida principal',
+      protein_target: '40–50 g proteína',
+      current_habit:
+        '1 taza de arroz blanco SIN cocer (~3 tazas cocidas, ~670–720 kcal) con mantequilla y sal + pollo/carne + verduras.',
+      adjustment:
+        'Bajar arroz a 1/2 taza en crudo (~340–360 kcal) o 1/3 taza en crudo (~230 kcal), medir mantequilla a 1 cdita (~35 kcal) o aerosol, asegurar 160–200 g de pollo/carne magra ya cocidos + verduras abundantes.',
+      tip: 'El arroz blanco es excelente gasolina alrededor del entrenamiento; el ajuste de porción + mantequilla recorta ~350–450 kcal/día sin pasar hambre.'
+    },
+    {
+      id: 'colacion',
+      title: 'Entre comidas / Colación',
+      protein_target: '15–25 g proteína',
+      current_habit: '1 manzana sola (~85 kcal, 0 g proteína).',
+      adjustment:
+        'Mantén la manzana y acompáñala con 150–200 g de yogur griego natural sin azúcar, 1 scoop de proteína whey, 1 lata de atún en agua o requesón.',
+      tip: 'Sumar proteína a la colación evita llegar con demasiada hambre a la cena y ayuda a cubrir los 120–145 g diarios.'
+    },
+    {
+      id: 'cena',
+      title: 'Cena',
+      protein_target: '35–45 g proteína',
+      current_habit:
+        'Por definir / revisar con el nutriólogo (junto con bebidas y fines de semana).',
+      adjustment:
+        '35–45 g de proteína magra (pollo, pescado, claras, carne magra, atún o yogur griego) + verduras; carbohidrato moderado (1–2 tortillas o porción ligera) solo si entrenas en la tarde/noche.',
+      tip: 'Evita cenas muy pesadas justo antes de dormir y procura pesarte siempre al despertar en ayunas.'
+    }
+  ];
+
+  const riceNote =
+    '1 taza de arroz blanco SIN cocer (~185–200 g) rinde ~3 tazas cocidas (~670–720 kcal, ~145–155 g carbs). Bajar a 1/2 taza cruda (~340–360 kcal) o 1/3 taza cruda (~230–240 kcal) y medir la mantequilla a 1 cdita (~35 kcal) o aceite en spray. La sal no aporta calorías (solo puede variar retención de agua temporal).';
+
+  db.prepare(`
+    INSERT OR IGNORE INTO nutrition_plan (
+      id, phase_title, calories_min, calories_max, maintenance_kcal,
+      protein_min_g, protein_max_g, carbs_min_g, carbs_max_g, fat_min_g, fat_max_g,
+      daily_steps_min, daily_steps_max, water_liters, sleep_hours_target,
+      rice_note, meals_json, nutritionist_summary
+    ) VALUES (
+      1, ?, 1850, 2000, 2300,
+      120, 145, 180, 230, 50, 65,
+      8000, 10000, 2.5, '7-9 h',
+      ?, ?, ''
+    )
+  `).run(
+    'Recomposición corporal / Definición limpia (16.8% → 12%)',
+    riceNote,
+    JSON.stringify(defaultMeals)
+  );
+
+  const defaultQuestions = [
+    {
+      slug: 'nq-antropometria',
+      category: 'Evaluación',
+      question: '¿Me puedes medir pliegues cutáneos (antropometría) y circunferencia de cintura?',
+      context_note:
+        'En VeSync pasé de 61.35 kg (13.5%, 53.06 kg magros) en ene a 67.35 kg (16.8%, 56.02 kg magros) en dic (+2.96 kg magros y +3.04 kg grasa), pero casi todos mis pesajes eran de noche (21:43–23:23), lo que mete ±0.8–1.5 kg de agua/comida.',
+      sort_order: 1
+    },
+    {
+      slug: 'nq-deficit',
+      category: 'Calorías y Macros',
+      question: '¿Cuál es mi déficit calórico ideal para bajar a ~12% sin perder músculo ni fuerza?',
+      context_note:
+        '30 años, 165 cm, ~67 kg, BMR báscula ~1,611 kcal, 6 días/sem de fuerza + calistenia. Estimado orientativo: ~1,850–2,000 kcal (déficit suave ~300–400 kcal) para bajar 0.25–0.35 kg/sem (~10–14 sem hacia ~63.5–64 kg).',
+      sort_order: 2
+    },
+    {
+      slug: 'nq-proteina',
+      category: 'Calorías y Macros',
+      question: '¿Cuántos gramos de proteína al día necesito y cómo repartirlos por comida?',
+      context_note:
+        'Estimación orientativa: 120–145 g/día (1.8–2.2 g/kg) repartidos en 3–4 tomas de 30–40 g.',
+      sort_order: 3
+    },
+    {
+      slug: 'nq-arroz',
+      category: 'Menú actual',
+      question:
+        '¿Cuánta porción de arroz blanco (en crudo o cocido) debo comer y qué grasa usar en lugar de mantequilla a ojo?',
+      context_note:
+        'Actualmente cocino 1 taza de arroz blanco SIN cocer (~3 tazas cocidas, ~670–720 kcal) con mantequilla y sal; evaluar bajar a 1/2 o 1/3 taza en crudo y medir 1 cdita de mantequilla o aceite en spray.',
+      sort_order: 4
+    },
+    {
+      slug: 'nq-desayuno',
+      category: 'Menú actual',
+      question: '¿Cómo ajusto mi desayuno (2 huevos + pan pequeño + 2 quesadillas con frijoles)?',
+      context_note:
+        'Actualmente queda corto en proteína (~22–28 g). Preguntar por sumar 3–4 claras (sin yema) o pechuga de pavo/queso panela y elegir pan o quesadillas (no ambos).',
+      sort_order: 5
+    },
+    {
+      slug: 'nq-colacion-cena',
+      category: 'Menú actual',
+      question: '¿Con qué proteína acompaño la manzana entre comidas y cómo estructuro mi cena?',
+      context_note:
+        'La manzana sola aporta 0 g proteína (evaluar yogur griego sin azúcar, whey, atún o requesón) y definir cena con 35–45 g de proteína magra + verduras.',
+      sort_order: 6
+    },
+    {
+      slug: 'nq-creatina',
+      category: 'Suplementos y Hábitos',
+      question: '¿Me conviene tomar creatina monohidratada (5 g/día) y/o proteína whey?',
+      context_note:
+        'Para sostener fuerza en definición y progresar en dominadas/fondos (sabiendo que al inicio retiene ~0.5–1 kg de agua intramuscular útil).',
+      sort_order: 7
+    },
+    {
+      slug: 'nq-entreno-pasos',
+      category: 'Entrenamiento',
+      question:
+        '¿Cómo ajusto carbohidratos alrededor de mis 6 días de gym y cuando empiece Action Black?',
+      context_note:
+        'Plan actual: 6 días Planet Fitness (Bloque A carga/poleas + Bloque B calistenia/Connexus) + 8,000–10,000 pasos acumulados al día (Garmin). Más adelante integraré clases híbridas de Action Black.',
+      sort_order: 8
+    },
+    {
+      slug: 'nq-seguimiento',
+      category: 'Evaluación',
+      question: '¿Cada cuánto revisamos avances y qué rango de peso objetivo fijamos?',
+      context_note:
+        'Empezaré pesajes consistentes por la mañana en ayunas (lunes) sincronizados a la app; confirmar meta de ~63.5–64 kg conservando ~56 kg de masa magra.',
+      sort_order: 9
+    }
+  ];
+
+  const insertQuestion = db.prepare(`
+    INSERT OR IGNORE INTO nutritionist_questions (slug, category, question, context_note, sort_order)
+    VALUES (?, ?, ?, ?, ?)
+  `);
+  for (const q of defaultQuestions) {
+    insertQuestion.run(q.slug, q.category, q.question, q.context_note, q.sort_order);
   }
 }

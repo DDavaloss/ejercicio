@@ -127,3 +127,39 @@ CREATE INDEX IF NOT EXISTS idx_workouts_date ON workouts(date);
 CREATE INDEX IF NOT EXISTS idx_workout_sets_workout_id ON workout_sets(workout_id);
 CREATE INDEX IF NOT EXISTS idx_workout_sets_exercise_id ON workout_sets(exercise_id);
 CREATE INDEX IF NOT EXISTS idx_body_metrics_date ON body_metrics(date);
+
+CREATE TABLE IF NOT EXISTS nutrition_plan (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  phase_title TEXT DEFAULT 'Recomposición corporal / Definición limpia (16.8% → 12%)',
+  calories_min INTEGER DEFAULT 1850,
+  calories_max INTEGER DEFAULT 2000,
+  maintenance_kcal INTEGER DEFAULT 2300,
+  protein_min_g INTEGER DEFAULT 120,
+  protein_max_g INTEGER DEFAULT 145,
+  carbs_min_g INTEGER DEFAULT 180,
+  carbs_max_g INTEGER DEFAULT 230,
+  fat_min_g INTEGER DEFAULT 50,
+  fat_max_g INTEGER DEFAULT 65,
+  daily_steps_min INTEGER DEFAULT 8000,
+  daily_steps_max INTEGER DEFAULT 10000,
+  water_liters REAL DEFAULT 2.5,
+  sleep_hours_target TEXT DEFAULT '7-9 h',
+  rice_note TEXT,
+  meals_json TEXT,
+  nutritionist_date TEXT,
+  nutritionist_summary TEXT DEFAULT '',
+  updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS nutritionist_questions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT UNIQUE,
+  category TEXT NOT NULL DEFAULT 'General',
+  question TEXT NOT NULL,
+  context_note TEXT,
+  answer TEXT DEFAULT '',
+  is_asked INTEGER DEFAULT 0,
+  sort_order INTEGER DEFAULT 0,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
